@@ -223,6 +223,30 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 
 ---
 
+## Piloto — reclutamiento (inicio 2026-11-22)
+
+**Estado: reclutamiento abierto.**
+
+- Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6>
+- Video de convocatoria: publicado el 2026-11-22.
+- Meta: 10 a 20 personas. El protocolo está dimensionado para 20
+  (`PILOT.md`, sección 2).
+- La app está en producción con el prompt v5, el código de acceso activo y el límite de
+  facturación configurado en OpenAI.
+
+Para cerrar el reclutamiento:
+
+- [ ] Al menos 10 personas confirmadas por teléfono.
+- [ ] Consentimiento enviado y firmado antes de agendar cada sesión.
+- [ ] Fechas, lugar o videollamada y facilitador definidos.
+- [ ] Planilla `P01…P20` preparada y capturas de los tres escenarios cargadas en el
+      teléfono del facilitador.
+
+Con la lista de inscriptos, el siguiente paso es el checklist de la primera sesión
+(`PILOT.md`, sección 10).
+
+---
+
 ## Definición de terminado (todas las etapas)
 
 Tarea chica con alcance escrito · PR revisado · tests que pasan · verificado en Android

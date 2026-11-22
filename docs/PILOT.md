@@ -1,7 +1,8 @@
 # Protocolo de piloto — AnalIA
 
-> **Estado: en preparación.** Falta revisar el consentimiento, definir fechas y facilitador,
-> y armar el formulario. Nada se ejecuta antes de tener el consentimiento firmado.
+> **Estado: reclutamiento abierto (2026-11-22).** Formulario publicado y video de
+> convocatoria al aire. Falta revisar el consentimiento, definir fechas y facilitador.
+> Nada se ejecuta antes de tener el consentimiento firmado.
 
 ## 1. Objetivo
 
@@ -108,6 +109,8 @@ Encuesta posterior (3 preguntas): ¿se sintió más tranquila? ¿la volvería a 
 - El informe no incluye nombres, teléfonos ni capturas.
 
 ## 9. Formulario de inscripción (Google Forms)
+
+**Publicado el 2026-11-22:** <https://forms.gle/gtHdZPCXmGaMZj1C6>
 
 Campos mínimos:
 
