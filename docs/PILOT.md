@@ -11,12 +11,19 @@ sin prometerle protección total y sin reemplazar su criterio.
 
 ## 2. Diseño
 
-- **20 participantes**, sesiones individuales de 45 minutos, presenciales o por
-  videollamada con alguien que ayude a compartir pantalla.
-- Tres escenarios (legítimo, sospechoso, ambiguo) en **orden aleatorio** por participante.
-- Cada sesión mide **línea de base** (qué haría sin la app) y **acción final** (qué haría
-  después de usarla).
-- La app se usa con el código de acceso del piloto; no se pide instalar nada.
+**Modo vigente: asincrónico, 7 días** (desde el 2026-11-22). Cada persona recibe el Brick
+de bienvenida (`BIENVENIDA.md`) con el link, el código `ANALIA2026`, cuatro capturas
+sintéticas y la consigna de usar la app cuando tenga una duda real durante una semana. Al
+día 7 completa un cuestionario de feedback. No hay sesión ni facilitador observando.
+
+Impacto en la medición: la acción correcta no se observa, se estima con la pregunta de
+escenario del cuestionario; la línea de base se pregunta en el formulario de inscripción.
+
+### Variante síncrona (si se hace presencial)
+
+- 20 participantes, sesiones individuales de 45 minutos.
+- Tres escenarios (legítimo, sospechoso, ambiguo) en orden aleatorio.
+- Cada sesión mide línea de base y acción final, con el facilitador registrando.
 
 ## 3. Criterios de éxito
 
@@ -27,6 +34,10 @@ Con 20 personas (proporciones equivalentes a las 10 originales):
 | Completaron la acción correcta del escenario         | **14 de 20** |
 | Dicen sentirse más tranquilas después de usar la app | **12 de 20** |
 | Piden usarla de nuevo sin que se les ofrezca         | **6 de 20**  |
+
+En modo asincrónico las tres se miden por auto-reporte en el cuestionario final; la
+primera se estima con la pregunta "¿qué harías si recibís este mensaje?" sobre una captura
+que se muestra en el cuestionario.
 
 ### Cómo se mide "acción correcta"
 
@@ -53,12 +64,13 @@ de ver la respuesta de la app.
 ## 5. Consentimiento
 
 - Texto en `CONSENT.md`: una carilla, letra grande, lenguaje claro.
-- Se firma **antes** de la sesión (impreso o digital con firma).
-- La persona se queda con una copia.
+- En modo asincrónico se acepta en el formulario de inscripción, que incluye el texto y
+  una casilla obligatoria. La persona puede pedir el texto completo por correo.
+- En la variante síncrona se firma antes de la sesión (impreso o digital).
 - Puede retirarse en cualquier momento y pedir que se borren sus datos del piloto.
 - Se lee en voz alta si la persona lo pide; queda registrado quién acompañó.
 
-## 6. Sesión (45 minutos)
+## 6. Sesión (45 minutos) — solo variante síncrona
 
 1. **Bienvenida y encuadre (5 min).** Se aclara que no es un servicio de urgencia y que
    la app puede equivocarse.
@@ -81,6 +93,10 @@ Reglas para el facilitador:
 Planilla lista para usar: [`planilla-piloto.xlsx`](planilla-piloto.xlsx). Cuatro hojas:
 instrucciones, registro (P01…P20 × 3 escenarios), encuesta final y resumen con las
 métricas y las metas.
+
+En modo asincrónico se usa para **consolidar** lo que devuelve el cuestionario final: una
+fila por participante y, en la hoja `Encuesta`, sus respuestas. La hoja `Registro` queda
+para la variante síncrona (una fila por escenario observado).
 
 Planilla por participante (sin capturas, sin datos sensibles):
 
@@ -112,22 +128,27 @@ Encuesta posterior (3 preguntas): ¿se sintió más tranquila? ¿la volvería a 
 
 **Publicado el 2026-11-22:** <https://forms.gle/gtHdZPCXmGaMZj1C6>
 
-Campos mínimos:
+En modo asincrónico el formulario tiene tres funciones: dejar constancia del
+consentimiento, conseguir un canal de contacto y filtrar el perfil. No pregunta por
+horarios ni por acompañante, porque no hay sesión.
 
-1. Nombre y apellido.
-2. Edad (rango: 60-69, 70-79, 80+).
-3. Teléfono y correo (opcional).
-4. ¿Usás WhatsApp? ¿Y home banking? (sí/no).
-5. ¿Recibiste alguna vez un mensaje sospechoso? (sí/no/ no estoy seguro).
-6. ¿Tenés disponibilidad para una sesión de 45 minutos? (franjas).
-7. ¿Preferís presencial o videollamada?
-8. Aceptación del consentimiento (texto completo + casilla "Leí y acepto").
-9. Autorización para que alguien lo acompañe, si lo necesita.
+Campos del formulario publicado:
+
+1. Nombre y apellido (obligatorio).
+2. Correo electrónico (obligatorio).
+3. ¿Usás WhatsApp en el celular? (sí / no / a veces).
+4. ¿Sabés cómo sacar una captura de pantalla? (sí, siempre / a veces / no tengo idea).
+5. ¿Qué es lo que más te preocupa cuando te llega un mensaje que no esperabas? (abierta).
+6. Consentimiento: texto con el correo de soporte y el plazo de retención, más casilla
+   obligatoria "Leí y acepto participar".
+
+La pregunta 4 es la más útil para el piloto: anticipa quién va a necesitar una ayuda
+extra para subir la primera captura.
 
 El formulario no recibe capturas ni datos bancarios. La aceptación del consentimiento
 digital no reemplaza la firma de la hoja si la sesión es presencial.
 
-## 10. Antes de la primera sesión (checklist)
+## 10. Antes de la primera sesión (checklist) — solo variante síncrona
 
 - [ ] Consentimiento revisado por una persona del público objetivo.
 - [ ] Consentimiento revisado por el abogado (o decisión registrada de seguir sin eso).
@@ -137,6 +158,9 @@ digital no reemplaza la firma de la hoja si la sesión es presencial.
 - [ ] Capturas sintéticas de los tres escenarios, en el teléfono del facilitador.
 - [ ] Correo de soporte `analia.soporte@gmail.com` a mano para los participantes.
 - [ ] Fechas, lugar o enlace de videollamada, y facilitador asignado.
+
+Para el modo asincrónico, el checklist previo al envío del Brick está en `PLAN.md`
+(sección "Antes de enviar el primer Brick").
 
 ## 11. Análisis e informe
 

@@ -35,7 +35,7 @@ Respuesta JSON → validación → pantalla
 | La persona usuaria                  | nombre, DNI, CBU/alias, saldo, movimientos, códigos, dirección       | No                                                                             |
 | Terceros que aparecen en la captura | número y nombre del remitente, dominio del link, alias del estafador | No                                                                             |
 | Datos técnicos                      | IP de origen, user agent, fecha y hora                               | Solo en logs de la plataforma (Vercel), no en logs de aplicación con contenido |
-| Del piloto                          | nombre y contacto, consentimiento firmado                            | Fuera de la app, en poder del responsable                                      |
+| Del piloto                          | nombre, correo, consentimiento y respuestas del cuestionario         | En Google Forms / Drive, en poder del responsable                              |
 
 **Punto crítico:** los datos de terceros (el remitente de la estafa) se tratan sin su
 consentimiento. Es inevitable para el caso de uso, pero debe estar justificado y
@@ -43,15 +43,16 @@ minimizado: la imagen se procesa y se descarta, no se publica y no se usa para e
 
 ## 4. Dónde vive cada dato y por cuánto tiempo
 
-| Dato                      | Dónde                                               | Plazo                                     | Responsable                |
-| ------------------------- | --------------------------------------------------- | ----------------------------------------- | -------------------------- |
-| Captura original          | Teléfono de la persona                              | Hasta que la borre                        | La persona                 |
-| Imagen en tránsito        | Memoria de la función en Vercel                     | Segundos (duración del request)           | AnalIA (encargado: Vercel) |
-| Imagen en el proveedor    | OpenAI                                              | `[X]` según su política                   | OpenAI (encargado)         |
-| Texto transcripto         | Memoria del proceso                                 | Segundos, no se registra                  | AnalIA                     |
-| Veredicto y errores       | Logs de Vercel                                      | Según la política de Vercel (a confirmar) | AnalIA                     |
-| Métricas de producto      | Sin contenido: veredicto, latencia, código de error | 90 días (a confirmar)                     | AnalIA                     |
-| Consentimiento del piloto | Formulario firmado, fuera de la app                 | Hasta 1 año después del piloto            | Responsable del piloto     |
+| Dato                         | Dónde                                               | Plazo                                     | Responsable                |
+| ---------------------------- | --------------------------------------------------- | ----------------------------------------- | -------------------------- |
+| Captura original             | Teléfono de la persona                              | Hasta que la borre                        | La persona                 |
+| Imagen en tránsito           | Memoria de la función en Vercel                     | Segundos (duración del request)           | AnalIA (encargado: Vercel) |
+| Imagen en el proveedor       | OpenAI                                              | Hasta 30 días (abuso)                     | OpenAI (encargado)         |
+| Texto transcripto            | Memoria del proceso                                 | Segundos, no se registra                  | AnalIA                     |
+| Veredicto y errores          | Logs de Vercel                                      | Según la política de Vercel (a confirmar) | AnalIA                     |
+| Métricas de producto         | Sin contenido: veredicto, latencia, código de error | 90 días (a confirmar)                     | AnalIA                     |
+| Inscripción y consentimiento | Google Forms / Drive                                | Hasta 1 año después del piloto            | Responsable del piloto     |
+| Respuestas del cuestionario  | Google Forms / Drive                                | Hasta 1 año después del piloto            | Responsable del piloto     |
 
 ## 5. Transferencia internacional
 

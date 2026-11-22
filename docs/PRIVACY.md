@@ -52,14 +52,15 @@ Reglas de redacción:
 
 ## 4. Flujo de datos
 
-| Dato                             | Dónde vive                           | Cuánto tiempo                   | Quién accede           |
-| -------------------------------- | ------------------------------------ | ------------------------------- | ---------------------- |
-| Captura original                 | Dispositivo del usuario              | Hasta que la borre              | El usuario             |
-| Imagen en tránsito               | Memoria del proceso en Vercel        | Duración del request (segundos) | El proceso             |
-| Imagen en el proveedor de visión | Servidores de OpenAI (EE. UU.)       | Hasta 30 días (abuso)           | OpenAI                 |
-| Transcripción del texto          | Memoria del proceso                  | Duración del request            | El proceso             |
-| Veredicto y métricas             | Logs de Vercel                       | 90 días (a confirmar)           | Equipo técnico         |
-| Consentimiento del piloto        | Fuera de la app (formulario firmado) | Hasta 1 año después del piloto  | Responsable del piloto |
+| Dato                              | Dónde vive                     | Cuánto tiempo                   | Quién accede           |
+| --------------------------------- | ------------------------------ | ------------------------------- | ---------------------- |
+| Captura original                  | Dispositivo del usuario        | Hasta que la borre              | El usuario             |
+| Imagen en tránsito                | Memoria del proceso en Vercel  | Duración del request (segundos) | El proceso             |
+| Imagen en el proveedor de visión  | Servidores de OpenAI (EE. UU.) | Hasta 30 días (abuso)           | OpenAI                 |
+| Transcripción del texto           | Memoria del proceso            | Duración del request            | El proceso             |
+| Veredicto y métricas              | Logs de Vercel                 | 90 días (a confirmar)           | Equipo técnico         |
+| Inscripción y consentimiento      | Google Forms / Drive           | Hasta 1 año después del piloto  | Responsable del piloto |
+| Respuestas del cuestionario final | Google Forms / Drive           | Hasta 1 año después del piloto  | Responsable del piloto |
 
 Lo que **nunca** se registra: imagen, transcripción, datos de contacto que aparezcan en
 la captura, contenido del mensaje.

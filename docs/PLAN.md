@@ -227,23 +227,44 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 
 **Estado: reclutamiento abierto.**
 
-- Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6>
+- Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6> (incluye el
+  consentimiento informado, el correo de soporte y el plazo de retención).
 - Video de convocatoria: publicado el 2026-11-22.
-- Meta: 10 a 20 personas. El protocolo está dimensionado para 20
-  (`PILOT.md`, sección 2).
+- Meta: 10 a 20 personas. El protocolo está dimensionado para 20 (`PILOT.md`).
 - La app está en producción con el prompt v5, el código de acceso activo y el límite de
   facturación configurado en OpenAI.
 
-Para cerrar el reclutamiento:
+### Diseño del piloto: asincrónico, 7 días
 
-- [ ] Al menos 10 personas confirmadas por teléfono.
-- [ ] Consentimiento enviado y firmado antes de agendar cada sesión.
-- [ ] Fechas, lugar o videollamada y facilitador definidos.
-- [ ] Planilla `P01…P20` preparada y capturas de los tres escenarios cargadas en el
-      teléfono del facilitador.
+Cambio respecto al protocolo original de sesiones de 45 minutos con facilitador: la prueba
+pasa a ser remota y asincrónica.
 
-Con la lista de inscriptos, el siguiente paso es el checklist de la primera sesión
-(`PILOT.md`, sección 10).
+1. **Inscripción** por el formulario, con consentimiento aceptado.
+2. **Selección** de hasta 20 personas y confirmación por el canal que dejaron.
+3. **Brick de bienvenida** (`BIENVENIDA.md`): link de la app, código `ANALIA2026`, cuatro
+   capturas sintéticas y la consigna de usarla durante 7 días.
+4. **Uso libre** durante 7 días, sin acompañamiento ni observación.
+5. **Cuestionario de feedback** el día 7.
+
+**Consecuencia para la medición:** la "acción correcta" ya no se puede observar. Se estima
+con la pregunta de escenario del cuestionario final y con las respuestas sobre comprensión
+y confianza. La planilla `planilla-piloto.xlsx` sigue sirviendo para consolidar las
+respuestas, una fila por participante, pero deja de ser un registro de sesión.
+
+### Antes de enviar el primer Brick
+
+- [ ] `ANALYZE_ACCESS_CODE=ANALIA2026` cargado en Vercel **y redeploy hecho**. Con
+      `ANALIA-TEST` el código del correo no entra.
+- [ ] Link de la app probado en un teléfono con el código nuevo.
+- [ ] Capturas de `evals/cases/` (legítimo, sospechoso, ambiguo, phishing-claro) en una
+      carpeta compartida. La de `inyeccion` no se envía.
+- [ ] Cuestionario final armado y probado.
+
+### Cierre del piloto
+
+- [ ] Al menos 10 personas completaron los 7 días.
+- [ ] Cuestionario final respondido por la mayoría.
+- [ ] Informe con hallazgos, límites y recomendaciones (`PILOT.md`, sección 11).
 
 ---
 
