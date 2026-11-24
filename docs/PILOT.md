@@ -1,8 +1,9 @@
 # Protocolo de piloto — AnalIA
 
-> **Estado: reclutamiento abierto (2026-11-22).** Formulario publicado y video de
-> convocatoria al aire. Falta revisar el consentimiento, definir fechas y facilitador.
-> Nada se ejecuta antes de tener el consentimiento firmado.
+> **Estado: convocatoria lanzada, sin inscriptos (2026-11-24).** Formulario y app listos y
+> verificados (código `ANALIA2026`, probado en producción). Video v1 publicado el
+> 2026-11-22: unas 1.300 vistas y 0 inscriptos. El video v2, de 30–60 segundos y con
+> demostración de la app, está en preparación (`PLAN.md`, "Análisis post-lanzamiento").
 
 ## 1. Objetivo
 
