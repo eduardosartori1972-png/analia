@@ -225,13 +225,14 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 
 ## Piloto — reclutamiento (inicio 2026-11-22)
 
-**Estado: reclutamiento abierto.**
+**Estado: convocatoria lanzada, sin inscriptos (2026-11-24).**
 
 - Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6> (incluye el
   consentimiento informado, el correo de soporte y el plazo de retención).
-- Video de convocatoria: publicado el 2026-11-22.
+- Video de convocatoria v1: publicado el 2026-11-22. Unas 1.300 vistas y **0 inscriptos**.
+  El v2 (30–60 s, con demostración) está en preparación; ver "Análisis post-lanzamiento".
 - Meta: 10 a 20 personas. El protocolo está dimensionado para 20 (`PILOT.md`).
-- La app está en producción con el prompt v5, el código de acceso activo y el límite de
+- La app está en producción con el prompt v5, el código `ANALIA2026` y el límite de
   facturación configurado en OpenAI.
 
 ### Diseño del piloto: asincrónico, 7 días
@@ -253,9 +254,8 @@ respuestas, una fila por participante, pero deja de ser un registro de sesión.
 
 ### Antes de enviar el primer Brick
 
-- [ ] `ANALYZE_ACCESS_CODE=ANALIA2026` cargado en Vercel **y redeploy hecho**. Con
-      `ANALIA-TEST` el código del correo no entra.
-- [ ] Link de la app probado en un teléfono con el código nuevo.
+- [x] `ANALYZE_ACCESS_CODE=ANALIA2026` cargado en Vercel, con redeploy hecho y probado.
+- [x] Link de la app probado en un teléfono con el código nuevo.
 - [ ] Capturas de `evals/cases/` (legítimo, sospechoso, ambiguo, phishing-claro) en una
       carpeta compartida. La de `inyeccion` no se envía.
 - [ ] Cuestionario final armado y probado.
@@ -265,6 +265,75 @@ respuestas, una fila por participante, pero deja de ser un registro de sesión.
 - [ ] Al menos 10 personas completaron los 7 días.
 - [ ] Cuestionario final respondido por la mayoría.
 - [ ] Informe con hallazgos, límites y recomendaciones (`PILOT.md`, sección 11).
+
+---
+
+## Análisis post-lanzamiento (2026-11-24)
+
+**Qué pasó:** la app, el formulario, el código y el Brick están listos y verificados. El
+video v1 acumuló unas 1.300 vistas y **ninguna inscripción**. El cuello de botella no es
+técnico: es de comunicación y de confianza.
+
+**Diagnóstico**
+
+- **El video no va al beneficio.** Es largo y tarda en decir qué gana la persona.
+- **No muestra la app en uso.** Nadie ve qué pasa cuando se sube una captura, así que no
+  hay prueba de que la herramienta exista y funcione.
+- **No hay aspiracional.** No queda claro por qué esto importa para alguien de 70 años ni
+  qué cambia en su vida.
+- **La simplicidad espartana no alcanza para la credibilidad.** Una herramienta que pide
+  una captura del banco necesita algo detrás: quién la hizo, con qué criterio, quién
+  responde. Sin eso, la austeridad se lee como precariedad.
+
+**Decisiones**
+
+1. **Video v2 de 30 a 60 segundos**: problema concreto → demostración de la app con una
+   captura → llamado a la acción. Sin introducción, sin explicar la tecnología.
+2. **Landing institucional** (Etapa 8) que dé contexto y respaldo antes de pedir la
+   captura.
+
+**Cómo se mide:** inscriptos por vista, comparado con el v1 (0 de ~1.300). Se registra la
+fecha de publicación del v2 para poder atribuir el cambio.
+
+---
+
+## Etapa 8 — Landing institucional (post-piloto, pre-comercialización)
+
+> La numeración salta de la 6 a la 8: la Etapa 7 queda reservada para el cierre del piloto
+> y el informe, todavía sin alcance escrito.
+
+**Objetivo:** que alguien que llega desde un video o una recomendación entienda quién está
+detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de subir nada.
+
+**Secciones**
+
+1. **Quiénes somos** — historia del canal, por qué se creó la herramienta, quién responde
+   (nombre y contacto).
+2. **Cómo funciona** — el recorrido de la imagen en lenguaje simple, con enlace a
+   `/privacidad`: se envía cifrada a OpenAI, no se entrena con ella, se conserva hasta 30
+   días y la copia original queda en el teléfono.
+3. **Dudas de seguridad** — preguntas frecuentes y artículos cortos sobre estafas
+   frecuentes (links falsos, códigos, "cambié de número", falsos envíos).
+4. **Llamado a la acción** — un botón grande, visible sin scrollear, que lleve a la app.
+
+**Criterios de aceptación**
+
+- [ ] No promete protección ni seguridad; usa el mismo vocabulario que la app.
+- [ ] Lo que dice "Cómo funciona" coincide con `PRIVACY.md`, palabra por palabra en los datos.
+- [ ] Cada FAQ deriva a un canal oficial; nada de asesoramiento legal, médico ni financiero.
+- [ ] El botón lleva a la app en un toque, sin pasos intermedios.
+- [ ] Funciona en Android de gama baja, con lector de pantalla y con datos móviles.
+- [ ] Queda registrada la decisión sobre indexación: hoy todo el sitio está en `noindex`.
+
+**Riesgos**
+
+- **Deriva de marca:** la landing puede prometer más que la app. Regla: si una frase no se
+  puede sostener con la política de privacidad, no va.
+- **Contradicción con `/privacidad`:** un solo texto fuente (`PRIVACY.md`) y revisión
+  cruzada antes de publicar.
+- **Fricción:** la landing no debe agregar pasos antes de la app; el botón va directo.
+
+**Depende de:** el informe del piloto y la definición de la Etapa 7.
 
 ---
 
