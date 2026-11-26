@@ -225,15 +225,18 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 
 ## Piloto — reclutamiento (inicio 2026-11-22)
 
-**Estado: convocatoria lanzada, sin inscriptos (2026-11-24).**
+**Estado: pausa a la espera de datos (2026-11-26).**
 
 - Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6> (incluye el
   consentimiento informado, el correo de soporte y el plazo de retención).
-- Video de convocatoria v1: publicado el 2026-11-22. Unas 1.300 vistas y **0 inscriptos**.
-  El v2 (30–60 s, con demostración) está en preparación; ver "Análisis post-lanzamiento".
-- Meta: 10 a 20 personas. El protocolo está dimensionado para 20 (`PILOT.md`).
-- La app está en producción con el prompt v5, el código `ANALIA2026` y el límite de
+- Video de convocatoria v1: publicado el 2026-11-22, difundiéndose **orgánicamente**.
+  Al 2026-11-24 acumulaba unas 1.300 vistas y **0 inscriptos**. Se le dan unos días más
+  antes de sacar conclusiones.
+- Video v2 (60 s, con demostración): en preparación.
+- Mientras tanto, el responsable trabaja en la **facturación de su canal**.
+- La app sigue en producción con el prompt v5, el código `ANALIA2026` y el límite de
   facturación configurado en OpenAI.
+- **Se retoma con novedades o a fin de mes.**
 
 ### Diseño del piloto: asincrónico, 7 días
 
@@ -295,9 +298,22 @@ técnico: es de comunicación y de confianza.
 **Cómo se mide:** inscriptos por vista, comparado con el v1 (0 de ~1.300). Se registra la
 fecha de publicación del v2 para poder atribuir el cambio.
 
+**Estado (2026-11-26):** el v1 sigue publicado y difundiéndose orgánicamente. Se esperan
+unos días antes de decidir el relanzamiento; el v2 está en preparación y el responsable se
+dedica esta semana a la facturación del canal. El próximo paso es retomar con novedades o a
+fin de mes.
+
+**Pendiente de medición:** hoy no hay forma de saber cuántas personas abren el formulario
+(Google Forms no expone visitas). Para el v2 conviene un link con contador de clics y una
+pregunta opcional "¿Cómo llegaste hasta acá?" en el formulario: así se separa "no hicieron
+clic" de "entraron y no completaron".
+
 ---
 
 ## Etapa 8 — Landing institucional (post-piloto, pre-comercialización)
+
+**Estado: documentada, no iniciada.** Depende del informe del piloto y de la definición de
+la Etapa 7.
 
 > La numeración salta de la 6 a la 8: la Etapa 7 queda reservada para el cierre del piloto
 > y el informe, todavía sin alcance escrito.

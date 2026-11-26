@@ -1,9 +1,11 @@
 # Protocolo de piloto — AnalIA
 
-> **Estado: convocatoria lanzada, sin inscriptos (2026-11-24).** Formulario y app listos y
-> verificados (código `ANALIA2026`, probado en producción). Video v1 publicado el
-> 2026-11-22: unas 1.300 vistas y 0 inscriptos. El video v2, de 30–60 segundos y con
-> demostración de la app, está en preparación (`PLAN.md`, "Análisis post-lanzamiento").
+> **Estado: pausa a la espera de datos (2026-11-26).** Video v1 publicado el 2026-11-22 y
+> difundiéndose orgánicamente; al 2026-11-24, unas 1.300 vistas y 0 inscriptos. Se esperan
+> unos días antes de decidir el relanzamiento; el video v2 (60 s) está en preparación.
+> Mientras tanto, el responsable trabaja en la facturación del canal. La app, el formulario
+> y el código `ANALIA2026` siguen listos y verificados. Se retoma con novedades o a fin de
+> mes (`PLAN.md`, "Análisis post-lanzamiento").
 
 ## 1. Objetivo
 
