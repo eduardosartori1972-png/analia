@@ -225,19 +225,19 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 
 ## Piloto — reclutamiento (inicio 2026-11-22)
 
-**Estado: pausa a la espera de datos (2026-11-26).**
+**Estado: relanzamiento listo (2026-12-17).**
 
 - Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6> (incluye el
   consentimiento informado, el correo de soporte y el plazo de retención).
-- Video de convocatoria v1: publicado el 2026-11-22, difundiéndose **orgánicamente**.
-  Al 2026-11-24 acumulaba unas 1.300 vistas y **0 inscriptos**. Se le dan unos días más
-  antes de sacar conclusiones.
+- Video de convocatoria v1: publicado el 2026-11-22. Al 2026-11-24 acumulaba unas 1.300
+  vistas y **0 inscriptos**; el diagnóstico está en "Análisis post-lanzamiento".
+- **App validada para el relanzamiento (2026-12-17):** Naisa, `gpt-6-luna`, prompt v8,
+  análisis automático y código `NAISA2026` en producción. Las 6 evals pasan contra el
+  proveedor real y la captura real del DHL da "Parece una estafa".
 - Video v2 (60 s, con demostración): en preparación.
-- Mientras tanto, el responsable trabaja en la **facturación de su canal**.
-- La app sigue en producción con el prompt v5 y el código `ANALIA2026`. El commit pendiente
-  de deploy suma el renombre a Naisa, `gpt-6-luna`, el análisis automático y el prompt v8, y
-  exige cambiar el código a `NAISA2026`.
-- **Se retoma con novedades o a fin de mes.**
+- Antes de relanzar: actualizar el formulario (título, consentimiento y código), la
+  descripción del v1 y un comentario fijado con el link y la aclaración de Naisa.
+- Cuestionario de feedback: `CUESTIONARIO.md`.
 
 ### Diseño del piloto: asincrónico, 7 días
 
