@@ -1,7 +1,11 @@
 import type { AnalysisProvider } from "../provider";
 import { FailoverProvider } from "./chain";
 import { FakeAnalysisProvider, parseFakeScenario } from "./fake";
-import { createOpenAiCompatibleProvider } from "./openai-compatible";
+import {
+  createOpenAiCompatibleProvider,
+  type ReasoningEffort,
+  type TokenParam,
+} from "./openai-compatible";
 
 /**
  * Fábrica de proveedores. El resto del sistema no sabe cuál está activo.
@@ -23,6 +27,18 @@ const DEFAULT_MODEL: Record<string, string> = {
   deepseek: "deepseek-flash",
   openai: "",
 };
+
+const TOKEN_PARAM: Record<string, TokenParam> = {
+  deepseek: "max_tokens",
+  openai: "max_completion_tokens",
+};
+
+/** `ANALYZE_REASONING_EFFORT`; si falta o no es válido, se usa "none". */
+function readReasoningEffort(source: Source): ReasoningEffort | undefined {
+  const raw = readEnv(source, "REASONING_EFFORT")?.trim().toLowerCase();
+  if (raw === "none" || raw === "low" || raw === "medium" || raw === "high") return raw;
+  return undefined;
+}
 
 type Source = "primary" | "fallback";
 
@@ -63,6 +79,10 @@ function buildCloudProvider(id: string, source: Source): AnalysisProvider {
     apiKey,
     model,
     maxTokens: readMaxTokens(source),
+    // Luna rechaza `max_tokens`; DeepSeek todavía espera el nombre viejo.
+    tokenParam: TOKEN_PARAM[id] ?? "max_completion_tokens",
+    // Solo OpenAI: clasificar una captura no necesita razonamiento profundo.
+    reasoningEffort: id === "openai" ? (readReasoningEffort(source) ?? "none") : undefined,
   });
 }
 

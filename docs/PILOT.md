@@ -1,21 +1,21 @@
-# Protocolo de piloto — AnalIA
+# Protocolo de piloto — Naisa
 
 > **Estado: pausa a la espera de datos (2026-11-26).** Video v1 publicado el 2026-11-22 y
 > difundiéndose orgánicamente; al 2026-11-24, unas 1.300 vistas y 0 inscriptos. Se esperan
 > unos días antes de decidir el relanzamiento; el video v2 (60 s) está en preparación.
 > Mientras tanto, el responsable trabaja en la facturación del canal. La app, el formulario
-> y el código `ANALIA2026` siguen listos y verificados. Se retoma con novedades o a fin de
+> y el código `NAISA2026` siguen listos y verificados. Se retoma con novedades o a fin de
 > mes (`PLAN.md`, "Análisis post-lanzamiento").
 
 ## 1. Objetivo
 
-Validar que AnalIA ayuda a una persona mayor a decidir mejor frente a un mensaje dudoso,
+Validar que Naisa ayuda a una persona mayor a decidir mejor frente a un mensaje dudoso,
 sin prometerle protección total y sin reemplazar su criterio.
 
 ## 2. Diseño
 
 **Modo vigente: asincrónico, 7 días** (desde el 2026-11-22). Cada persona recibe el Brick
-de bienvenida (`BIENVENIDA.md`) con el link, el código `ANALIA2026`, cuatro capturas
+de bienvenida (`BIENVENIDA.md`) con el link, el código `NAISA2026`, cuatro capturas
 sintéticas y la consigna de usar la app cuando tenga una duda real durante una semana. Al
 día 7 completa un cuestionario de feedback. No hay sesión ni facilitador observando.
 

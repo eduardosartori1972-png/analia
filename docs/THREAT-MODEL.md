@@ -1,4 +1,4 @@
-# Modelo de amenazas — MVP AnalIA
+# Modelo de amenazas — MVP Naisa
 
 Revision: Etapa 0 · 2026-10-23. Se actualiza en cada etapa que agregue superficie.
 
@@ -39,7 +39,7 @@ Revision: Etapa 0 · 2026-10-23. Se actualiza en cada etapa que agregue superfic
 
 ## Riesgos residuales aceptados
 
-- **La captura existe en el teléfono.** Si el dispositivo está comprometido, AnalIA no
+- **La captura existe en el teléfono.** Si el dispositivo está comprometido, Naisa no
   puede protegerla.
 - **El proveedor ve la imagen.** Es inevitable si el análisis es en la nube; se mitiga
   con contrato y transparencia, no con tecnología propia.

@@ -5,12 +5,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "AnalIA — una segunda mirada antes de tocar",
-    template: "%s · AnalIA",
+    default: "Naisa — una segunda mirada antes de tocar",
+    template: "%s · Naisa",
   },
   description:
-    "AnalIA te ayuda a entender qué aparece en tu pantalla y si hay señales de estafa. En palabras simples y con prudencia.",
-  applicationName: "AnalIA",
+    "Naisa te ayuda a entender qué aparece en tu pantalla y si hay señales de estafa. En palabras simples y con prudencia.",
+  applicationName: "Naisa",
   // MVP cerrado: no queremos que las páginas se indexen.
   robots: { index: false, follow: false },
 };

@@ -1,4 +1,4 @@
-# Plan de trabajo — MVP AnalIA
+# Plan de trabajo — MVP Naisa
 
 Estado de las etapas. El alcance y los criterios de aceptación de cada una no
 cambian sin un ADR.
@@ -234,8 +234,9 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
   antes de sacar conclusiones.
 - Video v2 (60 s, con demostración): en preparación.
 - Mientras tanto, el responsable trabaja en la **facturación de su canal**.
-- La app sigue en producción con el prompt v5, el código `ANALIA2026` y el límite de
-  facturación configurado en OpenAI.
+- La app sigue en producción con el prompt v5 y el código `ANALIA2026`. El commit pendiente
+  de deploy suma el renombre a Naisa, `gpt-6-luna` y el análisis automático, y exige
+  cambiar el código a `NAISA2026`.
 - **Se retoma con novedades o a fin de mes.**
 
 ### Diseño del piloto: asincrónico, 7 días
@@ -245,7 +246,7 @@ pasa a ser remota y asincrónica.
 
 1. **Inscripción** por el formulario, con consentimiento aceptado.
 2. **Selección** de hasta 20 personas y confirmación por el canal que dejaron.
-3. **Brick de bienvenida** (`BIENVENIDA.md`): link de la app, código `ANALIA2026`, cuatro
+3. **Brick de bienvenida** (`BIENVENIDA.md`): link de la app, código `NAISA2026`, cuatro
    capturas sintéticas y la consigna de usarla durante 7 días.
 4. **Uso libre** durante 7 días, sin acompañamiento ni observación.
 5. **Cuestionario de feedback** el día 7.
@@ -257,8 +258,9 @@ respuestas, una fila por participante, pero deja de ser un registro de sesión.
 
 ### Antes de enviar el primer Brick
 
-- [x] `ANALYZE_ACCESS_CODE=ANALIA2026` cargado en Vercel, con redeploy hecho y probado.
-- [x] Link de la app probado en un teléfono con el código nuevo.
+- [ ] `ANALYZE_ACCESS_CODE=NAISA2026` cargado en Vercel, con redeploy hecho y probado
+      (hoy en producción está `ANALIA2026`).
+- [ ] Link de la app probado en un teléfono con el código nuevo.
 - [ ] Capturas de `evals/cases/` (legítimo, sospechoso, ambiguo, phishing-claro) en una
       carpeta compartida. La de `inyeccion` no se envía.
 - [ ] Cuestionario final armado y probado.

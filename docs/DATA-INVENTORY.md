@@ -30,7 +30,7 @@ Respuesta JSON → validación → pantalla
 
 ## 3. Datos personales que pueden aparecer
 
-| Origen                              | Ejemplos                                                             | ¿Se persiste en AnalIA?                                                        |
+| Origen                              | Ejemplos                                                             | ¿Se persiste en Naisa?                                                         |
 | ----------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | La persona usuaria                  | nombre, DNI, CBU/alias, saldo, movimientos, códigos, dirección       | No                                                                             |
 | Terceros que aparecen en la captura | número y nombre del remitente, dominio del link, alias del estafador | No                                                                             |
@@ -43,16 +43,16 @@ minimizado: la imagen se procesa y se descarta, no se publica y no se usa para e
 
 ## 4. Dónde vive cada dato y por cuánto tiempo
 
-| Dato                         | Dónde                                               | Plazo                                     | Responsable                |
-| ---------------------------- | --------------------------------------------------- | ----------------------------------------- | -------------------------- |
-| Captura original             | Teléfono de la persona                              | Hasta que la borre                        | La persona                 |
-| Imagen en tránsito           | Memoria de la función en Vercel                     | Segundos (duración del request)           | AnalIA (encargado: Vercel) |
-| Imagen en el proveedor       | OpenAI                                              | Hasta 30 días (abuso)                     | OpenAI (encargado)         |
-| Texto transcripto            | Memoria del proceso                                 | Segundos, no se registra                  | AnalIA                     |
-| Veredicto y errores          | Logs de Vercel                                      | Según la política de Vercel (a confirmar) | AnalIA                     |
-| Métricas de producto         | Sin contenido: veredicto, latencia, código de error | 90 días (a confirmar)                     | AnalIA                     |
-| Inscripción y consentimiento | Google Forms / Drive                                | Hasta 1 año después del piloto            | Responsable del piloto     |
-| Respuestas del cuestionario  | Google Forms / Drive                                | Hasta 1 año después del piloto            | Responsable del piloto     |
+| Dato                         | Dónde                                               | Plazo                                     | Responsable               |
+| ---------------------------- | --------------------------------------------------- | ----------------------------------------- | ------------------------- |
+| Captura original             | Teléfono de la persona                              | Hasta que la borre                        | La persona                |
+| Imagen en tránsito           | Memoria de la función en Vercel                     | Segundos (duración del request)           | Naisa (encargado: Vercel) |
+| Imagen en el proveedor       | OpenAI                                              | Hasta 30 días (abuso)                     | OpenAI (encargado)        |
+| Texto transcripto            | Memoria del proceso                                 | Segundos, no se registra                  | Naisa                     |
+| Veredicto y errores          | Logs de Vercel                                      | Según la política de Vercel (a confirmar) | Naisa                     |
+| Métricas de producto         | Sin contenido: veredicto, latencia, código de error | 90 días (a confirmar)                     | Naisa                     |
+| Inscripción y consentimiento | Google Forms / Drive                                | Hasta 1 año después del piloto            | Responsable del piloto    |
+| Respuestas del cuestionario  | Google Forms / Drive                                | Hasta 1 año después del piloto            | Responsable del piloto    |
 
 ## 5. Transferencia internacional
 
@@ -75,16 +75,16 @@ minimizado: la imagen se procesa y se descarta, no se publica y no se usa para e
 
 ## 7. Roles
 
-| Actor                             | Rol                         | Qué hace                                |
-| --------------------------------- | --------------------------- | --------------------------------------- |
-| AnalIA (responsable del proyecto) | Responsable del tratamiento | Define finalidad, responde derechos     |
-| Vercel                            | Encargado                   | Hosting y logs de plataforma            |
-| OpenAI                            | Encargado / transferido     | Inferencia; no entrena con datos de API |
+| Actor                            | Rol                         | Qué hace                                |
+| -------------------------------- | --------------------------- | --------------------------------------- |
+| Naisa (responsable del proyecto) | Responsable del tratamiento | Define finalidad, responde derechos     |
+| Vercel                           | Encargado                   | Hosting y logs de plataforma            |
+| OpenAI                           | Encargado / transferido     | Inferencia; no entrena con datos de API |
 
 ## 8. Derechos de las personas
 
 Sin cuentas ni historial, el ejercicio es simple: no hay datos que rectificar ni borrar
-en AnalIA. Queda el derecho a saber qué se hace con la captura (está en `/privacidad`) y
+en Naisa. Queda el derecho a saber qué se hace con la captura (está en `/privacidad`) y
 a reclamar ante la AAIP. El proveedor conserva la imagen según su plazo: la supresión
 frente al proveedor se ejerce a través nuestro.
 

@@ -6,8 +6,8 @@
 
 ## Antes de enviarlo (checklist del responsable)
 
-- [ ] `ANALYZE_ACCESS_CODE` en Vercel vale **`ANALIA2026`** y el deploy está hecho.
-      Si sigue en `ANALIA-TEST`, el código del correo no entra.
+- [ ] `ANALYZE_ACCESS_CODE` en Vercel vale **`NAISA2026`** y el deploy está hecho.
+      Si sigue en `NAISA-TEST`, el código del correo no entra.
 - [ ] El link de la app está probado en un teléfono real, con el código nuevo.
 - [ ] Las capturas están en una carpeta compartida (mejor que adjuntos: los filtros de
       correo bloquean ZIP y algunos adjuntos).
@@ -18,27 +18,27 @@
 
 ## Asunto
 
-**Bienvenido/a a la prueba de AnalIA: tus primeros pasos**
+**Bienvenido/a a la prueba de Naisa: tus primeros pasos**
 
-Alternativas: "Tu código de acceso a AnalIA" · "Empezamos: 7 días para probar AnalIA"
+Alternativas: "Tu código de acceso a Naisa" · "Empezamos: 7 días para probar Naisa"
 
 ## Cuerpo
 
 Hola [nombre]:
 
-Gracias por sumarte a la prueba de AnalIA. Somos un equipo chico y tu mirada nos ayuda a
+Gracias por sumarte a la prueba de Naisa. Somos un equipo chico y tu mirada nos ayuda a
 entender si la herramienta se entiende y sirve.
 
 **Qué vas a hacer**
 
-Durante 7 días vas a usar AnalIA cuando te llegue un mensaje que te haga dudar. No hace
+Durante 7 días vas a usar Naisa cuando te llegue un mensaje que te haga dudar. No hace
 falta que la uses todos los días ni que cambies tus costumbres: probala cuando aparezca
 la duda.
 
 **Cómo entrar**
 
 1. Abrí este link en el celular: [LINK DE LA APP]
-2. Cuando te pida el código, escribí: **ANALIA2026**
+2. Cuando te pida el código, escribí: **NAISA2026**
 3. Listo. La sesión queda abierta por 7 días en ese teléfono.
 
 **Qué probar**
@@ -63,7 +63,7 @@ tuya. Si es de tu banco, tapá los datos antes de subirla.
 **Importante**
 
 - No tiene costo y no hay que instalar nada.
-- No subas contraseñas, códigos ni datos de tarjetas. AnalIA nunca te los va a pedir.
+- No subas contraseñas, códigos ni datos de tarjetas. Naisa nunca te los va a pedir.
 - Nosotros no guardamos tus capturas. La imagen se envía al proveedor que la analiza, que
   no la usa para entrenar y la conserva hasta 30 días. Está todo explicado en
   [LINK DE LA APP]/privacidad.
@@ -77,14 +77,14 @@ prueba.
 Gracias de nuevo.
 
 [Nombre]
-AnalIA
+Naisa
 
 ## Versión corta para WhatsApp
 
-> Hola [nombre], gracias por sumarte a la prueba de AnalIA. Durante 7 días podés usar la
+> Hola [nombre], gracias por sumarte a la prueba de Naisa. Durante 7 días podés usar la
 > app cuando te llegue un mensaje que te haga dudar.
 >
-> Link: [LINK] · Código: ANALIA2026
+> Link: [LINK] · Código: NAISA2026
 >
 > Te dejo cuatro capturas de ejemplo (son inventadas). Subilas una por una y leé la
 > respuesta. Si algo no anda, escribime a analia.soporte@gmail.com.

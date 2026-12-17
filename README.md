@@ -1,11 +1,11 @@
-# AnalIA
+# Naisa
 
 Asistente digital para adultos mayores. El usuario sube una captura de un mensaje,
-correo o ventana que le genera duda y AnalIA le responde, en palabras simples, si ve
+correo o ventana que le genera duda y Naisa le responde, en palabras simples, si ve
 señales de estafa y qué conviene hacer.
 
 > **Estado: listo para el piloto cerrado.** Producción en Vercel con OpenAI
-> (`gpt-4o-mini`), acceso por código (ADR-013), CSP con nonce (ADR-011) y política de
+> (`gpt-6-luna`), acceso por código (ADR-013), CSP con nonce (ADR-011) y política de
 > privacidad publicada. Ver [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/PROVIDERS.md`](docs/PROVIDERS.md) y [`docs/KEY-ROTATION.md`](docs/KEY-ROTATION.md).
 >
@@ -20,8 +20,8 @@ señales de estafa y qué conviene hacer.
    ```bash
    ANALYZE_PROVIDER=openai
    ANALYZE_API_KEY=sk-...
-   ANALYZE_MODEL=gpt-4o-mini
-   ANALYZE_ACCESS_CODE=ANALIA-TEST
+   ANALYZE_MODEL=gpt-6-luna
+   ANALYZE_ACCESS_CODE=NAISA-TEST
    ANALYZE_ACCESS_SECRET=una-cadena-larga-y-aleatoria
    ```
 
@@ -174,7 +174,7 @@ más condicionan el código:
 1. `pnpm install --frozen-lockfile` en un clon limpio.
 2. `pnpm verify` (typecheck, lint, test, build, chequeo de bundle).
 3. `pnpm dev` y abrir `/` en un Android a 360 px.
-4. Subir una captura y tocar "Analizar": debe aparecer el veredicto con "qué veo",
+4. Subir una captura: el análisis arranca solo y debe aparecer el veredicto con "qué veo",
    "qué conviene hacer" y el límite.
 5. Probar los cuatro estados del fake:
    `ANALYZE_FAKE_SCENARIO=legitimo|sospechoso|ambiguo|error pnpm dev`.

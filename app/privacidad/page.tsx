@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacidad",
-  description: "Qué hace AnalIA con tus capturas y qué no hace.",
+  description: "Qué hace Naisa con tus capturas y qué no hace.",
 };
 
 // La CSP usa un nonce por request (ADR-011): la página tiene que renderizarse en
@@ -17,7 +17,7 @@ export default function PrivacidadPage() {
     <>
       <header className="topbar">
         <Link className="wordmark" href="/">
-          AnalIA
+          Naisa
         </Link>
         <span className="tag">Piloto</span>
       </header>
@@ -27,13 +27,13 @@ export default function PrivacidadPage() {
 
         <div className="prose">
           <p>
-            AnalIA está pensada para que puedas consultar sin entregar más de lo necesario. Esto es
+            Naisa está pensada para que puedas consultar sin entregar más de lo necesario. Esto es
             lo que hacemos y lo que no.
           </p>
 
           <h2>Qué pasa con tu captura</h2>
           <ul>
-            <li>La captura original queda en tu teléfono. AnalIA no la mueve de ahí.</li>
+            <li>La captura original queda en tu teléfono. Naisa no la mueve de ahí.</li>
             <li>
               No la guardamos en ningún servidor, ni en una base de datos, ni en registros de
               actividad.
@@ -73,7 +73,7 @@ export default function PrivacidadPage() {
 
           <h2>Tus derechos</h2>
           <p>
-            Como AnalIA no tiene cuentas, no hay historial que borrar. Podés escribirnos para
+            Como Naisa no tiene cuentas, no hay historial que borrar. Podés escribirnos para
             preguntar qué datos hay sobre vos, pedir que se corrijan o pedir que se eliminen.
             Mientras la imagen esté dentro del plazo de 30 días en el proveedor, también podemos
             pedir que se borre.
@@ -104,7 +104,7 @@ export default function PrivacidadPage() {
       </main>
 
       <footer className="footer">
-        <p>AnalIA · Piloto</p>
+        <p>Naisa · Piloto</p>
         <p>Última actualización: 31 de octubre de 2026</p>
       </footer>
     </>

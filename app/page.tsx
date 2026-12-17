@@ -11,7 +11,7 @@ export default function HomePage() {
   return (
     <>
       <header className="topbar">
-        <span className="wordmark">AnalIA</span>
+        <span className="wordmark">Naisa</span>
         <span className="tag">MVP</span>
       </header>
 
@@ -30,13 +30,13 @@ export default function HomePage() {
         </AccessGate>
 
         <p className="privacy-line">
-          AnalIA no guarda tus capturas: la copia original queda en tu teléfono.{" "}
+          Naisa no guarda tus capturas: la copia original queda en tu teléfono.{" "}
           <Link href="/privacidad">Cómo cuidamos tus datos</Link>.
         </p>
       </main>
 
       <footer className="footer">
-        <p>AnalIA · Piloto</p>
+        <p>Naisa · Piloto</p>
         <nav aria-label="Enlaces legales">
           <Link href="/privacidad">Privacidad</Link>
         </nav>

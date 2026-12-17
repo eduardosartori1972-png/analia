@@ -1,25 +1,27 @@
 # Decisiones de arquitectura (ADR)
 
-Registro de las decisiones cerradas del MVP de AnalIA. Una decisión cerrada no se
+Registro de las decisiones cerradas del MVP de Naisa. Una decisión cerrada no se
 reabre por conveniencia: se reemplaza con un ADR nuevo que la supersede y explica
 por qué.
 
-| #       | Decisión                                                          | Estado                  | Fecha      |
-| ------- | ----------------------------------------------------------------- | ----------------------- | ---------- |
-| ADR-001 | Las capturas no se persisten en el servidor                       | Aceptada                | 2026-10-23 |
-| ADR-002 | Mobile-first (Android) como plataforma base del MVP               | Aceptada                | 2026-10-23 |
-| ADR-003 | Datos duros en texto; sin anotaciones gráficas                    | Aceptada                | 2026-10-23 |
-| ADR-004 | Proveedor de visión abstracto; Fake Provider en Etapas 0–2        | Aceptada                | 2026-10-23 |
-| ADR-005 | Extracción por transcripción + regex; OCR on-device como fallback | Aceptada                | 2026-10-23 |
-| ADR-006 | Piloto sin cuentas, acceso por cohorte                            | Aceptada                | 2026-10-23 |
-| ADR-007 | Vercel como hosting y presupuesto de imagen                       | Aceptada                | 2026-10-23 |
-| ADR-008 | `node_modules` hoisted en Windows                                 | Aceptada                | 2026-10-23 |
-| ADR-009 | Botón primario: verde profundo y una sola ancla por pantalla      | Aceptada                | 2026-10-25 |
-| ADR-010 | DeepSeek como proveedor primario, con cadena de respaldo          | Reemplazada por ADR-012 | 2026-10-25 |
-| ADR-011 | CSP con nonce por request y páginas dinámicas                     | Aceptada                | 2026-10-30 |
-| ADR-012 | OpenAI como proveedor de producción; DeepSeek queda en desarrollo | Aceptada                | 2026-10-30 |
-| ADR-013 | Código de acceso con cookie firmada; testers sin límite de uso    | Aceptada                | 2026-10-31 |
-| ADR-014 | El veredicto es el título de la tarjeta, con ícono y color        | Aceptada                | 2026-11-20 |
+| #       | Decisión                                                               | Estado                  | Fecha      |
+| ------- | ---------------------------------------------------------------------- | ----------------------- | ---------- |
+| ADR-001 | Las capturas no se persisten en el servidor                            | Aceptada                | 2026-10-23 |
+| ADR-002 | Mobile-first (Android) como plataforma base del MVP                    | Aceptada                | 2026-10-23 |
+| ADR-003 | Datos duros en texto; sin anotaciones gráficas                         | Aceptada                | 2026-10-23 |
+| ADR-004 | Proveedor de visión abstracto; Fake Provider en Etapas 0–2             | Aceptada                | 2026-10-23 |
+| ADR-005 | Extracción por transcripción + regex; OCR on-device como fallback      | Aceptada                | 2026-10-23 |
+| ADR-006 | Piloto sin cuentas, acceso por cohorte                                 | Aceptada                | 2026-10-23 |
+| ADR-007 | Vercel como hosting y presupuesto de imagen                            | Aceptada                | 2026-10-23 |
+| ADR-008 | `node_modules` hoisted en Windows                                      | Aceptada                | 2026-10-23 |
+| ADR-009 | Botón primario: verde profundo y una sola ancla por pantalla           | Aceptada                | 2026-10-25 |
+| ADR-010 | DeepSeek como proveedor primario, con cadena de respaldo               | Reemplazada por ADR-012 | 2026-10-25 |
+| ADR-011 | CSP con nonce por request y páginas dinámicas                          | Aceptada                | 2026-10-30 |
+| ADR-012 | OpenAI como proveedor de producción; DeepSeek queda en desarrollo      | Aceptada                | 2026-10-30 |
+| ADR-013 | Código de acceso con cookie firmada; testers sin límite de uso         | Aceptada                | 2026-10-31 |
+| ADR-014 | El veredicto es el título de la tarjeta, con ícono y color             | Aceptada                | 2026-11-20 |
+| ADR-015 | Migración a `gpt-6-luna`: `max_completion_tokens` y `reasoning_effort` | Aceptada                | 2026-12-17 |
+| ADR-016 | El análisis arranca al subir la captura, sin botón de confirmación     | Aceptada                | 2026-12-17 |
 
 ---
 
@@ -30,7 +32,7 @@ por qué.
 ### Contexto
 
 La promesa de privacidad del producto es que la captura vive en el dispositivo del
-usuario y que AnalIA la procesa de forma efímera. Una captura de un mensaje suele
+usuario y que Naisa la procesa de forma efímera. Una captura de un mensaje suele
 contener datos personales del usuario y de terceros: nombre, teléfono, DNI, CBU o
 alias, tokens, códigos. Además, la Ley 25.326 exige finalidad, consentimiento y
 seguridad sobre esos datos.
@@ -597,3 +599,66 @@ no dice nada a quien no distingue bien los colores.
 - **Agrandar el título del modelo:** no es confiable ni estable entre proveedores.
 - **Confiar solo en el color del borde:** falla con daltonismo y baja visión.
 - **Repetir el veredicto en los dos lugares:** compite consigo mismo y alarga la tarjeta.
+
+---
+
+## ADR-015 — Migración a `gpt-6-luna`
+
+**Estado:** aceptada · 2026-12-17
+
+### Contexto
+
+El modelo de producción pasa de `gpt-4o-mini` a `gpt-6-luna`. Luna no acepta el
+parámetro `max_tokens` (hay que usar `max_completion_tokens`) y admite controlar el
+esfuerzo de razonamiento. Para clasificar una captura no se necesita razonamiento
+profundo, y cada token de razonamiento se paga.
+
+### Decisión
+
+1. El adaptador envía `max_completion_tokens` por defecto; el nombre del parámetro es
+   configurable porque DeepSeek (solo desarrollo) sigue usando `max_tokens`.
+2. Para OpenAI se envía `reasoning_effort` con `none` por defecto, configurable con
+   `ANALYZE_REASONING_EFFORT` (`none | low | medium | high`).
+3. El adaptador mantiene `temperature: 0`: es una tarea de extracción.
+4. El modelo se define en `ANALYZE_MODEL=gpt-6-luna` (Vercel y `.env`).
+
+### Consecuencias
+
+- Si el modelo rechaza un parámetro, el log lo dice sin ambigüedad
+  (`param=reasoning_effort`, por ejemplo) y se corrige sin tocar el prompt.
+- El costo por consulta hay que medirlo de nuevo: `ANALYZE_COST_PER_CALL_USD` quedó con el
+  valor del modelo anterior y solo se usa en modo abierto.
+- Las 5 evals contra el proveedor real son el criterio de aceptación de la migración.
+
+---
+
+## ADR-016 — El análisis arranca al subir la captura
+
+**Estado:** aceptada · 2026-12-17
+
+### Contexto
+
+El flujo tenía dos pasos: elegir la captura, ver la vista previa y tocar "Analizar". Para
+el público objetivo ese segundo botón agrega una decisión que no aporta nada: si la
+persona ya eligió la imagen, es obvio que quiere el análisis. Toda fricción extra es una
+oportunidad de abandono.
+
+### Decisión
+
+1. Al elegir la imagen se comprime, se muestra la vista previa y **el análisis arranca
+   solo**.
+2. Mientras corre se muestra "Estoy mirando tu captura…" con el spinner.
+3. Si falla, el botón "Probar de nuevo" reintenta con la **misma imagen**, sin volver a
+   pedir la captura.
+4. Se mantienen "Cambiar la captura" y "Quitar" como acciones secundarias.
+
+### Consecuencias
+
+- Desaparece el estado "imagen lista, falta confirmar" y el botón "Analizar".
+- El reintento no implica volver a pasar por el selector de archivos.
+- La puerta de acceso no cambia: el análisis automático sigue necesitando sesión válida.
+
+### Alternativas descartadas
+
+- **Mantener el botón "Analizar":** un paso más y un estado más que mantener.
+- **Analizar en el cliente:** la clave no puede salir del servidor.

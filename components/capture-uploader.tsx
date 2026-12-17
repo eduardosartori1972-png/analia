@@ -19,7 +19,7 @@ type AnalysisState =
 
 /**
  * Flujo completo de la captura: elegir, comprimir, previsualizar y analizar.
- * Un solo botón primario en cada paso; el resto es secundario.
+ * El análisis arranca solo al elegir la imagen; no hay paso de confirmación.
  */
 export function CaptureUploader() {
   const access = useAccessGate();
@@ -41,6 +41,37 @@ export function CaptureUploader() {
   }, []);
 
   useEffect(() => releaseUrl, [releaseUrl]);
+
+  const analyzeBlob = useCallback(
+    async (blob: Blob) => {
+      const request = ++analysisRequestRef.current;
+      setAnalysis({ status: "loading" });
+
+      try {
+        const { analysis: result } = await requestAnalysis(blob);
+        if (request !== analysisRequestRef.current) return;
+        setAnalysis({ status: "done", analysis: result });
+      } catch (error) {
+        if (request !== analysisRequestRef.current) return;
+
+        // La sesión venció: en lugar de dejar un error sin salida, se vuelve a
+        // mostrar la puerta de acceso con el campo enfocado.
+        if (isSessionExpired(error)) {
+          access?.relock("Tu sesión venció. Ingresá el código de nuevo.");
+          return;
+        }
+
+        setAnalysis({
+          status: "error",
+          message:
+            error instanceof AnalysisClientError
+              ? error.message
+              : "No pudimos analizar la imagen. Probá de nuevo en un rato.",
+        });
+      }
+    },
+    [access],
+  );
 
   /**
    * El input se limpia acá, antes de abrir el selector: permite volver a elegir
@@ -80,7 +111,8 @@ export function CaptureUploader() {
       objectUrlRef.current = previewUrl;
 
       setCapture({ prepared, previewUrl });
-      setAnalysis({ status: "idle" });
+      // Sin paso de confirmación: el análisis arranca apenas hay imagen.
+      void analyzeBlob(prepared.blob);
     } catch (error) {
       if (request !== captureRequestRef.current) return;
       setCapture(null);
@@ -91,36 +123,6 @@ export function CaptureUploader() {
       );
     } finally {
       if (request === captureRequestRef.current) setPreparing(false);
-    }
-  }
-
-  async function analyze() {
-    if (!capture) return;
-
-    const request = ++analysisRequestRef.current;
-    setAnalysis({ status: "loading" });
-
-    try {
-      const { analysis: result } = await requestAnalysis(capture.prepared.blob);
-      if (request !== analysisRequestRef.current) return;
-      setAnalysis({ status: "done", analysis: result });
-    } catch (error) {
-      if (request !== analysisRequestRef.current) return;
-
-      // La sesión venció: en lugar de dejar un error sin salida, se vuelve a
-      // mostrar la puerta de acceso con el campo enfocado.
-      if (isSessionExpired(error)) {
-        access?.relock("Tu sesión venció. Ingresá el código de nuevo.");
-        return;
-      }
-
-      setAnalysis({
-        status: "error",
-        message:
-          error instanceof AnalysisClientError
-            ? error.message
-            : "No pudimos analizar la imagen. Probá de nuevo en un rato.",
-      });
     }
   }
 
@@ -137,13 +139,13 @@ export function CaptureUploader() {
   const liveMessage = preparing
     ? "Preparando la imagen."
     : analysis.status === "loading"
-      ? "Analizando la imagen."
+      ? "Estoy mirando tu captura."
       : analysis.status === "done"
         ? "Análisis listo."
         : analysis.status === "error"
           ? "No pudimos analizar la imagen."
           : capture
-            ? "Imagen lista para analizar."
+            ? "Imagen lista."
             : "";
 
   return (
@@ -198,19 +200,11 @@ export function CaptureUploader() {
             </figcaption>
           </figure>
 
-          {analysis.status === "idle" && (
-            <div className="uploader__actions">
-              <button type="button" className="button" onClick={analyze}>
-                Analizar
-              </button>
-            </div>
-          )}
-
           {analysis.status === "loading" && (
             <div className="uploader__actions">
               <button type="button" className="button" disabled aria-busy="true">
                 <span className="spinner" aria-hidden="true" />
-                Analizando…
+                Estoy mirando tu captura…
               </button>
               <p className="hint">Esto puede tardar unos segundos.</p>
             </div>
@@ -221,7 +215,13 @@ export function CaptureUploader() {
               <p className="uploader__error" role="alert">
                 {analysis.message}
               </p>
-              <button type="button" className="button" onClick={analyze}>
+              <button
+                type="button"
+                className="button"
+                onClick={() => {
+                  if (capture) void analyzeBlob(capture.prepared.blob);
+                }}
+              >
                 Probar de nuevo
               </button>
             </div>

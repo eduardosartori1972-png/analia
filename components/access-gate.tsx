@@ -121,7 +121,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
         <section className="gate" aria-labelledby="acceso-titulo">
           <h2 id="acceso-titulo">Código de acceso</h2>
           <p className="hint">
-            AnalIA está en prueba con un grupo chico. Escribí el código que te dio la persona que te
+            Naisa está en prueba con un grupo chico. Escribí el código que te dio la persona que te
             invitó.
           </p>
 

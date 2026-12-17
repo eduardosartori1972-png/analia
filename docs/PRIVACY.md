@@ -13,7 +13,7 @@ acá su contenido y debe versionarse junto con este archivo.
 
 ## 1. La promesa, en una frase
 
-> AnalIA no guarda tus capturas. Para analizarla, tu imagen se envía cifrada a OpenAI
+> Naisa no guarda tus capturas. Para analizarla, tu imagen se envía cifrada a OpenAI
 > (Estados Unidos), que **no la usa para entrenar modelos** y la conserva **hasta 30 días**
 > en registros de prevención de abuso. La copia original queda en tu teléfono.
 
@@ -36,7 +36,7 @@ lo exige o si es necesario para proteger a un tercero. La copy dice "hasta 30 d�
 
 ## 3. Versión vigente de la copy
 
-> AnalIA no guarda tus capturas. Para analizarla, tu imagen se envía cifrada a OpenAI
+> Naisa no guarda tus capturas. Para analizarla, tu imagen se envía cifrada a OpenAI
 > (Estados Unidos), que no la usa para entrenar modelos y la conserva hasta 30 días en
 > registros de prevención de abuso. La copia original queda en tu teléfono. Tampoco
 > guardamos el texto que aparece en la imagen.

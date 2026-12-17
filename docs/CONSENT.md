@@ -1,11 +1,11 @@
-# Consentimiento informado — Piloto AnalIA
+# Consentimiento informado — Piloto Naisa
 
 > **Borrador para revisión legal.** No usar con participantes hasta que un abogado lo
 > revise y se complete el contacto del responsable. Versión 1 · 2026-10-31.
 
 ## Para qué te invitamos
 
-Estamos probando AnalIA, una aplicación que ayuda a entender si un mensaje, correo o
+Estamos probando Naisa, una aplicación que ayuda a entender si un mensaje, correo o
 ventana que aparece en el teléfono tiene señales de estafa.
 
 La prueba dura aproximadamente 45 minutos y es individual. Vas a subir algunas capturas

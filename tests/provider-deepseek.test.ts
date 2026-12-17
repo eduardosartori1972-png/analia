@@ -138,11 +138,13 @@ describe("adaptador compatible con OpenAI", () => {
     expect(lastBody.response_format).toEqual({ type: "json_object" });
     expect(lastBody.stream).toBe(false);
     expect(lastBody.temperature).toBe(0);
-    expect(lastBody.max_tokens).toBe(4096);
+    expect(lastBody.max_completion_tokens).toBe(4096);
+    expect(lastBody).not.toHaveProperty("max_tokens");
+    expect(lastBody).not.toHaveProperty("reasoning_effort");
 
     const messages = lastBody.messages as Array<{ role: string; content: unknown }>;
     expect(messages[0]?.role).toBe("system");
-    expect(String(messages[0]?.content)).toContain("AnalIA");
+    expect(String(messages[0]?.content)).toContain("Naisa");
 
     const parts = messages[1]?.content as Array<{ type: string; image_url?: { url: string } }>;
     const image = parts.find((part) => part.type === "image_url");
@@ -217,11 +219,38 @@ describe("adaptador compatible con OpenAI", () => {
       name: "openai",
       baseUrl: `${baseUrl}/v1`,
       apiKey: "clave-de-prueba",
-      model: "gpt-4o-mini",
+      model: "gpt-6-luna",
     });
 
     await openai.analyze(input);
     expect(lastPath).toBe("/v1/chat/completions");
+  });
+
+  it("usa max_tokens cuando el proveedor espera el nombre viejo", async () => {
+    const legacy = createOpenAiCompatibleProvider({
+      name: "deepseek",
+      baseUrl,
+      apiKey: "clave-de-prueba",
+      model: "deepseek-flash",
+      tokenParam: "max_tokens",
+    });
+
+    await legacy.analyze(input);
+    expect(lastBody.max_tokens).toBe(4096);
+    expect(lastBody).not.toHaveProperty("max_completion_tokens");
+  });
+
+  it("envía reasoning_effort cuando se configura", async () => {
+    const luna = createOpenAiCompatibleProvider({
+      name: "openai",
+      baseUrl,
+      apiKey: "clave-de-prueba",
+      model: "gpt-6-luna",
+      reasoningEffort: "none",
+    });
+
+    await luna.analyze(input);
+    expect(lastBody.reasoning_effort).toBe("none");
   });
 
   it("falla con invalid_response si el contenido no es JSON", async () => {

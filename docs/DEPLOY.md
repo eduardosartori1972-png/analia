@@ -2,14 +2,14 @@
 
 Guía para publicar la app y confirmar que el system prompt viaja dentro del bundle de la
 función. Hasta que eso esté verificado, un deploy de preview es la única forma de saberlo:
-en local el archivo `prompts/system.v1.md` siempre está en el disco.
+en local el archivo `prompts/system.v6.md` siempre está en el disco.
 
 ## Antes de empezar
 
 - La raíz del repo **es** la carpeta `analia/` (ahí está `.git`), así que en Vercel el
   _Root Directory_ es `./`.
 - No hay remoto de Git configurado todavía.
-- La clave de DeepSeek no se pega en ningún archivo del repo: solo en el panel de Vercel
+- La clave de OpenAI no se pega en ningún archivo del repo: solo en el panel de Vercel
   y en `.env.local`, que está ignorado.
 
 ## Paso 1 — subir el repo a GitHub
@@ -43,10 +43,11 @@ En **Settings → Environment Variables**, cargar para **Production** y **Previe
 | ---------------------------- | -------------------- | -------------------------------------------------------------- |
 | `ANALYZE_PROVIDER`           | `openai`             |                                                                |
 | `ANALYZE_API_KEY`            | la clave real        | marcar **Sensitive**: no se puede leer después                 |
-| `ANALYZE_MODEL`              | `gpt-4o-mini`        | nombre exacto del modelo en tu cuenta                          |
+| `ANALYZE_MODEL`              | `gpt-6-luna`         | nombre exacto del modelo en tu cuenta                          |
 | `ANALYZE_ACCESS_CODE`        | el código del piloto | sin esto el acceso queda abierto; en producción es obligatorio |
 | `ANALYZE_ACCESS_SECRET`      | 32+ caracteres       | firma la cookie; si falta se usa el código                     |
-| `ANALYZE_MAX_TOKENS`         | `4096`               | espacio para la respuesta; el costo depende de lo que escriba  |
+| `ANALYZE_MAX_TOKENS`         | `4096`               | espacio para la respuesta (`max_completion_tokens`)            |
+| `ANALYZE_REASONING_EFFORT`   | `none`               | `none` o `low`; más razonamiento encarece cada consulta        |
 | `ANALYZE_COST_PER_CALL_USD`  | `0.00048`            | habilita el tope por presupuesto                               |
 | `ANALYZE_MONTHLY_LIMIT`      | `100`                | solo aplica en modo abierto (sin código)                       |
 | `ANALYZE_MONTHLY_BUDGET_USD` | `3`                  | solo aplica en modo abierto                                    |
@@ -86,15 +87,16 @@ para esta prueba.
 ## Paso 5 — verificar
 
 1. Abrir la URL del preview.
-2. Subir una captura y tocar "Analizar":
+2. Subir una captura: el análisis arranca solo (no hay botón "Analizar"):
    - **200 con veredicto** → el prompt viajó y el proveedor respondió.
    - **502 "No pudimos analizar"** → ver el paso siguiente.
 3. **Logs:** Vercel → Deployment → **Logs** (o _Functions_). Buscar:
    - `[analyze] configuración de proveedor inválida` → falta o está mal una variable.
-   - `ENOENT ... system.v1.md` → el prompt no se incluyó en el bundle. Sería un problema
+   - `ENOENT ... system.v6.md` → el prompt no se incluyó en el bundle. Sería un problema
      de `outputFileTracingIncludes`; avisame y lo resolvemos.
-   - `[analysis] deepseek respondió 401` → clave incorrecta o revocada.
-   - `[analysis] deepseek respondió 400` → `ANALYZE_MODEL` no existe en tu cuenta.
+   - `[analysis] openai respondió 401` → clave incorrecta o revocada.
+   - `[analysis] openai respondió 400` → `ANALYZE_MODEL` no existe en tu cuenta, o el
+     parámetro que figura en `param=…` no lo acepta ese modelo.
 4. Confirmar la región: el deployment debe mostrar `gru1` (São Paulo). Si no, revisar el
    override de región del proyecto.
 5. Confirmar que la clave no se filtró: ver el código fuente de la página y buscar
@@ -112,11 +114,10 @@ compartir el link:
 ## Costos y límites a tener en cuenta
 
 - El contador mensual es **en memoria**: en serverless cada instancia cuenta lo suyo, así
-  que no es una contabilidad exacta. El tope real de gasto conviene ponerlo también como
-  alerta en el panel de DeepSeek.
-- Con `ANALYZE_COST_PER_CALL_USD=0.0003` y 3 USD de presupuesto, el tope por plata son
-  ~10.000 consultas; **el que manda es el de 100 consultas por mes**. Si querés que el
-  presupuesto sea el único límite, subí `ANALYZE_MONTHLY_LIMIT`.
+  que no es una contabilidad exacta. El tope real de gasto va en el panel de OpenAI
+  (límite de facturación) y en la rotación del código del piloto.
+- `ANALYZE_COST_PER_CALL_USD` es solo una estimación para el modo abierto. El costo real
+  de `gpt-6-luna` con `reasoning_effort=none` hay que medirlo con el panel de OpenAI.
 - Si el plan de Vercel limita la duración de las funciones por debajo de 30 s, ajustar
   `maxDuration` en `app/api/analyze/route.ts` y el timeout por intento de la cadena.
 

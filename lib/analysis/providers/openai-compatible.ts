@@ -16,6 +16,9 @@ import { loadSystemPrompt } from "../prompt";
  * - La respuesta se devuelve sin validar: el endpoint la valida con zod.
  */
 
+export type TokenParam = "max_tokens" | "max_completion_tokens";
+export type ReasoningEffort = "none" | "low" | "medium" | "high";
+
 export type OpenAiCompatibleConfig = {
   name: string;
   baseUrl: string;
@@ -23,6 +26,13 @@ export type OpenAiCompatibleConfig = {
   model: string;
   timeoutMs?: number;
   maxTokens?: number;
+  /**
+   * Luna rechaza `max_tokens`; DeepSeek usa el nombre viejo. El default es el
+   * nuevo porque producción es OpenAI.
+   */
+  tokenParam?: TokenParam;
+  /** Si se define, se envía como `reasoning_effort`. DeepSeek no lo usa. */
+  reasoningEffort?: ReasoningEffort;
 };
 
 export function createOpenAiCompatibleProvider(config: OpenAiCompatibleConfig): AnalysisProvider {
@@ -40,7 +50,7 @@ class OpenAiCompatibleProvider implements AnalysisProvider {
     const url = `${this.config.baseUrl.replace(/\/$/, "")}/chat/completions`;
     const timeoutMs = this.config.timeoutMs ?? 10_000;
 
-    const body = {
+    const body: Record<string, unknown> = {
       model: this.config.model,
       messages: [
         { role: "system", content: loadSystemPrompt() },
@@ -64,9 +74,12 @@ class OpenAiCompatibleProvider implements AnalysisProvider {
       // Temperatura 0: es una tarea de extracción, no de redacción libre. Menos
       // variación, menos formato raro.
       temperature: 0,
-      max_tokens: this.config.maxTokens ?? 4096,
       stream: false,
     };
+
+    body[this.config.tokenParam ?? "max_completion_tokens"] = this.config.maxTokens ?? 4096;
+
+    if (this.config.reasoningEffort) body.reasoning_effort = this.config.reasoningEffort;
 
     let response: Response;
     try {
