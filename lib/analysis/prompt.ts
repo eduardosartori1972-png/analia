@@ -11,7 +11,7 @@ import path from "node:path";
 
 let cached: string | null = null;
 
-export const PROMPT_VERSION = "system.v7";
+export const PROMPT_VERSION = "system.v8";
 
 export function loadSystemPrompt(): string {
   if (cached) return cached;

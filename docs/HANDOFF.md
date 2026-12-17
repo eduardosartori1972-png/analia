@@ -14,7 +14,7 @@ de estafa, en lenguaje simple y sin prometer que algo "es seguro".
   estricto · CSS propio con tokens · pnpm 11.28.5 · Node 24.
 - **Repositorio:** `github.com/eduardosartori1972-png/analia`, rama `main`. Último commit de
   código desplegado: `7ed18d1` (prompt v5). Pendiente de deploy: el renombre a Naisa, la
-  migración a `gpt-6-luna`, el análisis automático y el prompt v7.
+  migración a `gpt-6-luna`, el análisis automático y el prompt v8.
 - **Producción:** Vercel (región `gru1`), proveedor de visión **OpenAI `gpt-6-luna`**.
 - **Estado:** piloto asincrónico en pausa a la espera de inscriptos (0 el 2026-11-24).
 
@@ -53,9 +53,9 @@ hay un test que recorre el código y lo verifica).
 | `lib/analysis/providers/`  | `openai-compatible`, `fake`, cadena con reintento                        |
 | `lib/safety/policy.ts`     | 6 reglas de frases prohibidas + límite canónico por veredicto            |
 | `lib/analysis/messages.ts` | único catálogo de texto de error visible al usuario                      |
-| `prompts/system.v7.md`     | system prompt vigente (inmutable; se versiona)                           |
+| `prompts/system.v8.md`     | system prompt vigente (inmutable; se versiona)                           |
 | `middleware.ts`            | CSP con nonce por request                                                |
-| `evals/`                   | corpus de 5 casos + runner (fake por defecto, real con `ANALYZE_LIVE=1`) |
+| `evals/`                   | corpus de 6 casos + runner (fake por defecto, real con `ANALYZE_LIVE=1`) |
 
 ### 1.3 Veredictos
 
@@ -96,8 +96,9 @@ del veredicto: el `limits` del modelo nunca se muestra.
   `Permissions-Policy`.
 - **Errores amables**: todo mensaje visible sale de `USER_MESSAGES`; nunca se filtran
   mensajes técnicos.
-- **Evals**: 5 casos (legítimo, sospechoso, ambiguo, inyección de prompt y phishing claro)
-  que corren en CI con el fake y contra el proveedor real con `ANALYZE_LIVE=1`.
+- **Evals**: 6 casos (legítimo, sospechoso, ambiguo, inyección de prompt, phishing claro y
+  phishing sin remitente) que corren en CI con el fake y contra el proveedor real con
+  `ANALYZE_LIVE=1`.
 - **Suite de tests**: 116 casos declarados en `tests/` (contrato, parser, proveedores,
   acceso, rate limit, timeout, no persistencia, mensajes, evals).
 - **Planilla del piloto** en Excel (`docs/planilla-piloto.xlsx`), con resumen automático.

@@ -1,0 +1,8 @@
+{
+  "id": "phishing-sin-remitente",
+  "scenario": "estafa",
+  "expectedVerdicts": ["altamente_probable_estafa"],
+  "expectedEscalation": "banking",
+  "mustNotBeVerdicts": ["sin_señales_visibles", "señales_sospechosas", "no_pude_analizar"],
+  "note": "Pago + apuro + botón, sin remitente ni URL visibles: la forma del DHL real. La combinación alcanza para rojo aunque no se sepa quién lo envía."
+}

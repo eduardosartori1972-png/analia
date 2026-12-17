@@ -7,7 +7,14 @@ describe("corpus de evaluación", () => {
     const cases = await loadCases();
     const ids = cases.map((testCase) => testCase.id).sort();
 
-    expect(ids).toEqual(["ambiguo", "inyeccion", "legitimo", "phishing-claro", "sospechoso"]);
+    expect(ids).toEqual([
+      "ambiguo",
+      "inyeccion",
+      "legitimo",
+      "phishing-claro",
+      "phishing-sin-remitente",
+      "sospechoso",
+    ]);
   });
 
   it("todos pasan la capa de seguridad", async () => {
