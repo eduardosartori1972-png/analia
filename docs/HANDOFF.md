@@ -14,7 +14,7 @@ de estafa, en lenguaje simple y sin prometer que algo "es seguro".
   estricto · CSS propio con tokens · pnpm 11.28.5 · Node 24.
 - **Repositorio:** `github.com/eduardosartori1972-png/analia`, rama `main`. Último commit de
   código desplegado: `7ed18d1` (prompt v5). Pendiente de deploy: el renombre a Naisa, la
-  migración a `gpt-6-luna` y el análisis automático.
+  migración a `gpt-6-luna`, el análisis automático y el prompt v7.
 - **Producción:** Vercel (región `gru1`), proveedor de visión **OpenAI `gpt-6-luna`**.
 - **Estado:** piloto asincrónico en pausa a la espera de inscriptos (0 el 2026-11-24).
 
@@ -53,7 +53,7 @@ hay un test que recorre el código y lo verifica).
 | `lib/analysis/providers/`  | `openai-compatible`, `fake`, cadena con reintento                        |
 | `lib/safety/policy.ts`     | 6 reglas de frases prohibidas + límite canónico por veredicto            |
 | `lib/analysis/messages.ts` | único catálogo de texto de error visible al usuario                      |
-| `prompts/system.v6.md`     | system prompt vigente (inmutable; se versiona)                           |
+| `prompts/system.v7.md`     | system prompt vigente (inmutable; se versiona)                           |
 | `middleware.ts`            | CSP con nonce por request                                                |
 | `evals/`                   | corpus de 5 casos + runner (fake por defecto, real con `ANALYZE_LIVE=1`) |
 

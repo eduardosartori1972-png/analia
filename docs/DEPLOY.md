@@ -2,7 +2,7 @@
 
 Guía para publicar la app y confirmar que el system prompt viaja dentro del bundle de la
 función. Hasta que eso esté verificado, un deploy de preview es la única forma de saberlo:
-en local el archivo `prompts/system.v6.md` siempre está en el disco.
+en local el archivo `prompts/system.v7.md` siempre está en el disco.
 
 ## Antes de empezar
 
@@ -92,7 +92,7 @@ para esta prueba.
    - **502 "No pudimos analizar"** → ver el paso siguiente.
 3. **Logs:** Vercel → Deployment → **Logs** (o _Functions_). Buscar:
    - `[analyze] configuración de proveedor inválida` → falta o está mal una variable.
-   - `ENOENT ... system.v6.md` → el prompt no se incluyó en el bundle. Sería un problema
+   - `ENOENT ... system.v7.md` → el prompt no se incluyó en el bundle. Sería un problema
      de `outputFileTracingIncludes`; avisame y lo resolvemos.
    - `[analysis] openai respondió 401` → clave incorrecta o revocada.
    - `[analysis] openai respondió 400` → `ANALYZE_MODEL` no existe en tu cuenta, o el

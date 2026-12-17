@@ -235,8 +235,8 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 - Video v2 (60 s, con demostración): en preparación.
 - Mientras tanto, el responsable trabaja en la **facturación de su canal**.
 - La app sigue en producción con el prompt v5 y el código `ANALIA2026`. El commit pendiente
-  de deploy suma el renombre a Naisa, `gpt-6-luna` y el análisis automático, y exige
-  cambiar el código a `NAISA2026`.
+  de deploy suma el renombre a Naisa, `gpt-6-luna`, el análisis automático y el prompt v7, y
+  exige cambiar el código a `NAISA2026`.
 - **Se retoma con novedades o a fin de mes.**
 
 ### Diseño del piloto: asincrónico, 7 días
