@@ -13,10 +13,11 @@ de estafa, en lenguaje simple y sin prometer que algo "es seguro".
 - **Stack:** Next.js 16.4.6 (App Router, Turbopack) · React 19.3.1 · TypeScript 5.9.3
   estricto · CSS propio con tokens · pnpm 11.28.5 · Node 24.
 - **Repositorio:** `github.com/eduardosartori1972-png/analia`, rama `main`. Último commit de
-  código desplegado: `7ed18d1` (prompt v5). Pendiente de deploy: el renombre a Naisa, la
-  migración a `gpt-6-luna`, el análisis automático y el prompt v8.
+  código desplegado: `e2dd8a8` (Naisa, `gpt-6-luna`, prompt v8, análisis automático y
+  botón de cámara).
 - **Producción:** Vercel (región `gru1`), proveedor de visión **OpenAI `gpt-6-luna`**.
-- **Estado:** piloto asincrónico en pausa a la espera de inscriptos (0 el 2026-11-24).
+- **Estado:** piloto descartado (2026-12-18); lanzamiento comercial directo en curso, con la
+  landing institucional como prioridad inmediata.
 
 ## 1. Arquitectura
 

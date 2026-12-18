@@ -1,5 +1,8 @@
 # Brick de bienvenida — texto para testers
 
+> **No se usa en la estrategia actual (2026-12-18):** el piloto se descartó y no se envían
+> Bricks. Queda como material histórico.
+
 > Mensaje que se envía a cada persona seleccionada, junto con las cuatro capturas
 > sintéticas. Está escrito para leerse en el celular: párrafos cortos, voseo, sin jerga.
 > No promete protección ni seguridad.

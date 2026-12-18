@@ -4,9 +4,10 @@ Asistente digital para adultos mayores. El usuario sube una captura de un mensaj
 correo o ventana que le genera duda y Naisa le responde, en palabras simples, si ve
 señales de estafa y qué conviene hacer.
 
-> **Estado: listo para el piloto cerrado.** Producción en Vercel con OpenAI
-> (`gpt-6-luna`), acceso por código (ADR-013), CSP con nonce (ADR-011) y política de
-> privacidad publicada. Ver [`docs/PLAN.md`](docs/PLAN.md),
+> **Estado: lanzamiento comercial directo (2026-12-18).** El piloto con testers se descartó;
+> el foco está en la landing institucional, los tutoriales, el cobro y la difusión.
+> Producción en Vercel con OpenAI (`gpt-6-luna`), acceso por código (ADR-013), CSP con nonce
+> (ADR-011) y política de privacidad publicada. Ver [`docs/PLAN.md`](docs/PLAN.md),
 > [`docs/PROVIDERS.md`](docs/PROVIDERS.md) y [`docs/KEY-ROTATION.md`](docs/KEY-ROTATION.md).
 >
 > **Si llegás nuevo al proyecto, empezás por [`docs/HANDOFF.md`](docs/HANDOFF.md):**

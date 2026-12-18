@@ -1,21 +1,19 @@
-# Protocolo de piloto — Naisa
+# Protocolo de piloto — Naisa (descartado)
 
-> **Estado: relanzamiento listo (2026-12-17).** App validada: Naisa, `gpt-6-luna`,
-> prompt v8, análisis automático y código `NAISA2026`; 6/6 evals reales y el DHL real en
-> rojo. Falta relanzar el video v2, con el formulario y la descripción del v1
-> actualizados. El video v1 (2026-11-22) quedó en ~1.300 vistas y 0 inscriptos.
+> **Estado: DESCARTADO (2026-12-18).** El equipo cambió a un lanzamiento comercial directo:
+> no habrá video v2, ni cuestionario de feedback, ni sesiones de piloto. Este documento
+> queda como registro histórico del protocolo diseñado. Ver `PLAN.md`, "Cambio de
+> estrategia — lanzamiento comercial directo".
 
-## 0. Relanzamiento (2026-12-17)
+## 0. Relanzamiento (2026-12-17) — cancelado
 
-Antes de publicar el video v2:
+Esta lista no se ejecuta.
 
 - [ ] Formulario: título, texto de consentimiento y código (`NAISA2026`) actualizados.
 - [ ] Descripción del video v1 con el link nuevo y la aclaración "ahora se llama Naisa".
 - [ ] Comentario fijado en el v1 con el link y el nombre nuevo.
 - [ ] Video v2 de 60 s: problema → demostración → llamado a la acción.
 - [ ] Cuestionario de feedback listo (`CUESTIONARIO.md`).
-
-Con el video v2 al aire, el piloto retoma el flujo asincrónico de la sección 2.
 
 ## 1. Objetivo
 

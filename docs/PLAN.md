@@ -225,7 +225,11 @@ MVP y dejar listo el protocolo para las 20 personas del piloto.
 
 ## Piloto — reclutamiento (inicio 2026-11-22)
 
-**Estado: relanzamiento listo (2026-12-17).**
+**Estado: descartado (2026-12-18).** La estrategia cambió a un lanzamiento comercial
+directo; ver "Cambio de estrategia — lanzamiento comercial directo". El video v1 queda
+publicado como antecedente, pero **no hay video v2 ni cuestionario de feedback**, y el
+formulario de inscripción se cierra. Lo que sigue es el registro de lo que se había
+diseñado.
 
 - Formulario de inscripción: <https://forms.gle/gtHdZPCXmGaMZj1C6> (incluye el
   consentimiento informado, el correo de soporte y el plazo de retención).
@@ -273,6 +277,53 @@ respuestas, una fila por participante, pero deja de ser un registro de sesión.
 
 ---
 
+## Cambio de estrategia — lanzamiento comercial directo (2026-12-18)
+
+**Decisión:** se abandona el piloto con testers y se pasa a un **lanzamiento comercial
+directo**. No se hace el video v2 ni el cuestionario de feedback; el piloto queda
+descartado.
+
+**Por qué:** el video v1 no trajo inscriptos (0 de ~1.300 vistas) y, después de evaluar el
+feedback y el estado del producto, el equipo decidió que el camino no es otra prueba
+cerrada sino un producto presentable y cobrable. La app está validada técnicamente: 6/6
+evals contra el proveedor real, DHL real en rojo, cámara y análisis automático andando.
+
+**Qué se hace en su lugar**
+
+1. **Landing institucional** (Etapa 8) — **prioridad inmediata**.
+2. **Tutoriales** — cómo subir una captura, cómo sacarle una foto a la pantalla de la PC y
+   qué significa cada veredicto.
+3. **Sistema de cobro** — medio de pago y qué se vende (suscripción, packs, etc.).
+4. **Recomendaciones de 10 a 15 segundos** en los videos habituales de los canales de
+   ANSES.
+
+**Decisiones que hay que resolver antes de cobrar**
+
+- **El código de acceso:** hoy la app está cerrada con `ANALYZE_ACCESS_CODE` (un único
+  código compartido). Para vender hay que quitarlo o convertirlo en una licencia por
+  cliente; un código único no sirve ni para cobrar ni para medir.
+- **Cuentas o no:** ADR-006 dice "sin cuentas", pero el cobro necesita identificar a quien
+  paga. Hay que elegir entre cuentas mínimas, licencias por código o acceso por link de
+  pago, y revisar ADR-006.
+- **Límites:** el rate limit y la cuota mensual son en memoria y solo corren en modo
+  abierto. Producción comercial necesita un límite por usuario/cliente y persistente.
+- **Legal:** la política de privacidad y el inventario de datos tienen que incluir los datos
+  de pago y del procesador; condiciones de servicio, reembolsos y facturación. La revisión
+  de la Ley 25.326 sigue pendiente.
+- **Comunicación:** Naisa es una herramienta independiente. No se puede sugerir respaldo
+  ni afiliación de ANSES, ni usar su identidad visual; los videos de recomendación tienen
+  que aclararlo.
+- **Cerrar el formulario de inscripción** del piloto (o redirigirlo a la landing).
+
+**Qué se conserva:** la política de privacidad publicada, el consentimiento (como base de
+los términos), las ADR y el corpus de evals. **No se usan** la planilla, el Brick de
+bienvenida ni el cuestionario: quedan como documentación histórica.
+
+**Cómo se mide ahora:** visitas a la landing, conversión a pago, uso por cliente y costo
+por consulta contra ingreso.
+
+---
+
 ## Análisis post-lanzamiento (2026-11-24)
 
 **Qué pasó:** la app, el formulario, el código y el Brick están listos y verificados. El
@@ -310,15 +361,19 @@ fin de mes.
 pregunta opcional "¿Cómo llegaste hasta acá?" en el formulario: así se separa "no hicieron
 clic" de "entraron y no completaron".
 
+**Actualización (2026-12-18):** el video v2 y el cuestionario de feedback se cancelaron
+(ver "Cambio de estrategia — lanzamiento comercial directo"); el diagnóstico de esta
+sección queda como antecedente.
+
 ---
 
-## Etapa 8 — Landing institucional (post-piloto, pre-comercialización)
+## Etapa 8 — Landing institucional (pre-comercialización)
 
-**Estado: documentada, no iniciada.** Depende del informe del piloto y de la definición de
-la Etapa 7.
+**Estado: prioridad inmediata (2026-12-18).** Es el primer entregable del lanzamiento
+comercial. Ya no depende de un informe de piloto: el piloto se descartó.
 
-> La numeración salta de la 6 a la 8: la Etapa 7 queda reservada para el cierre del piloto
-> y el informe, todavía sin alcance escrito.
+> La numeración salta de la 6 a la 8: la Etapa 7 (cierre del piloto) queda sin alcance
+> porque el piloto se descartó.
 
 **Objetivo:** que alguien que llega desde un video o una recomendación entienda quién está
 detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de subir nada.
@@ -351,7 +406,7 @@ detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de sub
   cruzada antes de publicar.
 - **Fricción:** la landing no debe agregar pasos antes de la app; el botón va directo.
 
-**Depende de:** el informe del piloto y la definición de la Etapa 7.
+**Depende de:** nada; es el primer paso del lanzamiento comercial.
 
 ---
 

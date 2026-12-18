@@ -1,5 +1,8 @@
 # Cuestionario de feedback — Naisa
 
+> **No se usa en la estrategia actual (2026-12-18):** el piloto se descartó y no hay
+> cuestionario de feedback. Queda como material histórico.
+
 > Se envía el día 7 de cada participante, por el mismo canal que recibió el Brick.
 > Formato: Google Forms. Duración estimada: 5 minutos. Las preguntas abiertas son
 > opcionales: la persona ya hizo el esfuerzo de probar la app.
