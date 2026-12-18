@@ -22,6 +22,7 @@ por qué.
 | ADR-014 | El veredicto es el título de la tarjeta, con ícono y color             | Aceptada                | 2026-11-20 |
 | ADR-015 | Migración a `gpt-6-luna`: `max_completion_tokens` y `reasoning_effort` | Aceptada                | 2026-12-17 |
 | ADR-016 | El análisis arranca al subir la captura, sin botón de confirmación     | Aceptada                | 2026-12-17 |
+| ADR-017 | Galería y cámara como dos entradas de la misma captura                 | Aceptada                | 2026-12-18 |
 
 ---
 
@@ -662,3 +663,41 @@ oportunidad de abandono.
 
 - **Mantener el botón "Analizar":** un paso más y un estado más que mantener.
 - **Analizar en el cliente:** la clave no puede salir del servidor.
+
+---
+
+## ADR-017 — Galería y cámara como dos entradas de la misma captura
+
+**Estado:** aceptada · 2026-12-18
+
+### Contexto
+
+Un solo botón con `accept="image/*"` deja que el sistema operativo ofrezca galería o
+cámara, y no siempre abre la cámara directo. Además, el mensaje sospechoso muchas veces
+no está en el teléfono: está en la pantalla de la PC o en el celular de otra persona. Para
+eso hace falta apuntar la cámara y sacar una foto.
+
+### Decisión
+
+1. Dos inputs de archivo: el de siempre (`accept="image/*"`) y uno nuevo con
+   `capture="environment"`, que abre la cámara trasera directo en Android e iOS.
+2. Dos botones: "Subir una captura" (primario) y "Sacar una foto" (secundario). Se mantiene
+   una sola acción primaria por pantalla (ADR-002).
+3. Ambos inputs llaman al mismo `handleChange`: compresión, vista previa, análisis
+   automático, reintento y errores son idénticos.
+4. En escritorio `capture` se ignora y el botón abre el selector de archivos.
+
+### Consecuencias
+
+- La foto de cámara pasa por el mismo pipeline (máx. 10 MB de entrada, 1600 px, JPEG
+  0.8 → 0.65 → 0.5).
+- No se usa `getUserMedia`: no hay permisos de cámara del navegador ni nueva superficie
+  de seguridad.
+- Si la persona cancela, el input no devuelve archivo y el estado no cambia.
+- Un test de render fija los dos inputs y los dos botones.
+
+### Alternativas descartadas
+
+- **Un solo input con `capture`:** fuerza la cámara y esconde la galería.
+- **`getUserMedia` y vista de cámara propia:** más código, permisos y fallas en navegadores
+  viejos.

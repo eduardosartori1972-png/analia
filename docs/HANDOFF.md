@@ -82,7 +82,8 @@ del veredicto: el `limits` del modelo nunca se muestra.
 ## 2. Funcionalidades implementadas y probadas
 
 - **Subida y compresión** en el cliente, con preview, reintentos de decodificación y
-  recorte de tamaño. Probado en Android real.
+  recorte de tamaño. Dos entradas: galería y cámara (`capture="environment"`). Probado en
+  Android real.
 - **Análisis con visión** en 3–5 s por imagen, con reintento y timeout.
 - **Cuatro veredictos** con título, resumen, 1–4 razones y 1–3 pasos; el primero siempre
   empieza con una acción segura.
@@ -99,7 +100,7 @@ del veredicto: el `limits` del modelo nunca se muestra.
 - **Evals**: 6 casos (legítimo, sospechoso, ambiguo, inyección de prompt, phishing claro y
   phishing sin remitente) que corren en CI con el fake y contra el proveedor real con
   `ANALYZE_LIVE=1`.
-- **Suite de tests**: 116 casos declarados en `tests/` (contrato, parser, proveedores,
+- **Suite de tests**: 119 casos declarados en `tests/` (contrato, parser, proveedores,
   acceso, rate limit, timeout, no persistencia, mensajes, evals).
 - **Planilla del piloto** en Excel (`docs/planilla-piloto.xlsx`), con resumen automático.
 

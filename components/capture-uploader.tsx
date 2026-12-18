@@ -28,7 +28,8 @@ export function CaptureUploader() {
   const [captureError, setCaptureError] = useState<string | null>(null);
   const [analysis, setAnalysis] = useState<AnalysisState>({ status: "idle" });
 
-  const inputRef = useRef<HTMLInputElement>(null);
+  const galleryInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
   const objectUrlRef = useRef<string | null>(null);
   const captureRequestRef = useRef(0);
   const analysisRequestRef = useRef(0);
@@ -74,15 +75,14 @@ export function CaptureUploader() {
   );
 
   /**
-   * El input se limpia acá, antes de abrir el selector: permite volver a elegir
-   * el mismo archivo y evita tocar el input mientras se está leyendo el que el
-   * usuario acaba de elegir.
+   * Limpia el input antes de abrirlo: permite volver a elegir el mismo archivo y
+   * evita tocar el input mientras se lee el que la persona acaba de elegir.
+   * Galería y cámara son dos inputs distintos, pero comparten este camino.
    */
-  const openPicker = useCallback(() => {
-    if (inputRef.current) {
-      inputRef.current.value = "";
-      inputRef.current.click();
-    }
+  const openPicker = useCallback((input: HTMLInputElement | null) => {
+    if (!input) return;
+    input.value = "";
+    input.click();
   }, []);
 
   async function handleChange(event: ChangeEvent<HTMLInputElement>) {
@@ -149,8 +149,21 @@ export function CaptureUploader() {
             : "";
 
   return (
-    <section className="uploader" aria-label="Subir una captura">
-      <input ref={inputRef} type="file" accept="image/*" onChange={handleChange} hidden />
+    <section className="uploader" aria-label="Agregar una captura">
+      {/* Galería: el sistema operativo decide si muestra galería o el selector
+          de archivos. Sin `capture`, no fuerza la cámara. */}
+      <input ref={galleryInputRef} type="file" accept="image/*" onChange={handleChange} hidden />
+      {/* Cámara: `capture="environment"` abre la cámara trasera directo en
+          Android y en iOS. En escritorio el atributo se ignora y abre el
+          selector de archivos, que es el comportamiento esperado. */}
+      <input
+        ref={cameraInputRef}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        onChange={handleChange}
+        hidden
+      />
 
       {/* Región viva permanente: el botón cambia de estado y el foco vuelve al
           body, así que el cambio se anuncia acá. */}
@@ -175,11 +188,23 @@ export function CaptureUploader() {
               {captureError}
             </p>
           )}
-          <button type="button" className="button" onClick={openPicker}>
+          <button
+            type="button"
+            className="button"
+            onClick={() => openPicker(galleryInputRef.current)}
+          >
             {captureError ? "Elegir otra imagen" : "Subir una captura"}
           </button>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => openPicker(cameraInputRef.current)}
+          >
+            Sacar una foto
+          </button>
           <p className="hint">
-            Podés sacar una foto en el momento o elegir una que ya tengas guardada.
+            Si el mensaje está en la pantalla de la compu o en otro celular, sacale una foto. Si ya
+            tenés la captura guardada, elegila.
           </p>
         </>
       )}
@@ -230,7 +255,11 @@ export function CaptureUploader() {
           {analysis.status === "done" && <AnalysisResult analysis={analysis.analysis} />}
 
           <div className="uploader__secondary">
-            <button type="button" className="button button--secondary" onClick={openPicker}>
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={() => openPicker(galleryInputRef.current)}
+            >
               Cambiar la captura
             </button>
             <button type="button" className="button-text" onClick={remove}>

@@ -174,8 +174,8 @@ más condicionan el código:
 1. `pnpm install --frozen-lockfile` en un clon limpio.
 2. `pnpm verify` (typecheck, lint, test, build, chequeo de bundle).
 3. `pnpm dev` y abrir `/` en un Android a 360 px.
-4. Subir una captura: el análisis arranca solo y debe aparecer el veredicto con "qué veo",
-   "qué conviene hacer" y el límite.
+4. Subir una captura o usar "Sacar una foto": el análisis arranca solo y debe aparecer el
+   veredicto con "qué veo", "qué conviene hacer" y el límite.
 5. Probar los cuatro estados del fake:
    `ANALYZE_FAKE_SCENARIO=legitimo|sospechoso|ambiguo|error pnpm dev`.
 6. Probar con el texto del sistema al 200 % y con TalkBack.
