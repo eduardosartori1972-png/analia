@@ -197,7 +197,8 @@ in-process. En CI (GitHub Actions, `.github/workflows/ci.yml`) corre normal.
 | `docs/PRIVACY.md`           | política publicada, fuente de cada dato, pendientes        |
 | `docs/DATA-INVENTORY.md`    | insumo para el abogado (flujo, retención, preguntas)       |
 | `docs/CONSENT.md`           | consentimiento informado, una carilla                      |
-| `docs/PILOT.md`             | protocolo de las 20 sesiones y formulario                  |
+| `docs/PILOT.md`             | protocolo del piloto (descartado el 2026-12-18)            |
+| `docs/LANDING.md`           | plan y textos de la landing institucional (Etapa 8)        |
 | `docs/planilla-piloto.xlsx` | registro P01–P20, encuesta y resumen                       |
 | `docs/THREAT-MODEL.md`      | amenazas y mitigaciones                                    |
 | `docs/PROVIDERS.md`         | por qué OpenAI y qué pasó con DeepSeek                     |

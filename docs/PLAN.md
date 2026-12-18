@@ -370,7 +370,8 @@ sección queda como antecedente.
 ## Etapa 8 — Landing institucional (pre-comercialización)
 
 **Estado: prioridad inmediata (2026-12-18).** Es el primer entregable del lanzamiento
-comercial. Ya no depende de un informe de piloto: el piloto se descartó.
+comercial. La estructura, los textos y la conexión con la app están en
+[`LANDING.md`](LANDING.md). Ya no depende de un informe de piloto: el piloto se descartó.
 
 > La numeración salta de la 6 a la 8: la Etapa 7 (cierre del piloto) queda sin alcance
 > porque el piloto se descartó.
@@ -380,14 +381,16 @@ detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de sub
 
 **Secciones**
 
-1. **Quiénes somos** — historia del canal, por qué se creó la herramienta, quién responde
+1. **Encabezado y hero** — título, subtítulo, botón "Abrir Naisa" y línea de confianza.
+2. **Quiénes somos** — historia del canal, por qué se creó la herramienta, quién responde
    (nombre y contacto).
-2. **Cómo funciona** — el recorrido de la imagen en lenguaje simple, con enlace a
+3. **Cómo funciona** — el recorrido de la imagen en lenguaje simple, con enlace a
    `/privacidad`: se envía cifrada a OpenAI, no se entrena con ella, se conserva hasta 30
    días y la copia original queda en el teléfono.
-3. **Dudas de seguridad** — preguntas frecuentes y artículos cortos sobre estafas
-   frecuentes (links falsos, códigos, "cambié de número", falsos envíos).
-4. **Llamado a la acción** — un botón grande, visible sin scrollear, que lleve a la app.
+4. **Dudas de seguridad** — preguntas frecuentes y guías breves sobre estafas frecuentes
+   (links falsos, códigos, "cambié de número", falsos envíos).
+5. **Cierre** — llamado a la acción con un botón grande, visible sin scrollear.
+6. **Pie** — contacto, privacidad y aclaración de independencia.
 
 **Criterios de aceptación**
 
@@ -407,6 +410,51 @@ detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de sub
 - **Fricción:** la landing no debe agregar pasos antes de la app; el botón va directo.
 
 **Depende de:** nada; es el primer paso del lanzamiento comercial.
+
+---
+
+## Etapa 9 — Licencias por código y límites persistentes
+
+**Estado: definida, no iniciada.** Es la etapa siguiente a la landing (Etapa 8).
+
+**Decisión:** cada cliente usa Naisa con una **licencia por código** —un código individual
+por compra, no un código compartido—. Los límites de uso se persisten en **Supabase**.
+Como paso intermedio, antes de Supabase, se puede usar un límite en **memoria + cookie**
+por dispositivo.
+
+**Alcance**
+
+1. **Emisión:** código aleatorio de 12+ caracteres, guardado como hash; estado (activa,
+   vencida, revocada), plan, alta, vencimiento, contacto y referencia de pago.
+2. **Alta y cobro:** alta manual mientras no haya pasarela; después, webhook de pago →
+   emisión → envío por correo.
+3. **Validación en la app:** reemplaza a `ANALYZE_ACCESS_CODE`. La cookie firmada lleva el
+   id de la licencia en vez de un sí/no; un código abre una sesión de esa licencia.
+4. **Límites persistentes:** cupo por licencia en Supabase (consultas por día o por mes y
+   gasto estimado). Para uso comercial no alcanza con contadores en memoria.
+5. **Paso intermedio:** memoria + cookie por dispositivo. No se comparte entre instancias y
+   se pierde al borrar la cookie: sirve para las primeras pruebas, no para vender.
+6. **Seguridad:** comparación en tiempo constante, límite de intentos por IP, sin enumerar
+   códigos, revocación y rotación desde el panel.
+7. **Retirar o arrinconar** `ANALYZE_ACCESS_CODE` (solo desarrollo y soporte). Revisar
+   ADR-006 (cuentas) y ADR-013 (código único compartido).
+8. **Legal:** la licencia y los datos de pago entran en `PRIVACY.md` y `DATA-INVENTORY.md`;
+   faltan términos, reembolsos y facturación.
+
+**Antes de construirla**
+
+- Elegir procesador de pago y producto (pago único, mensual, packs).
+- Definir qué datos del cliente se guardan y quién los ve.
+- Decidir si hay panel de administración o se emiten códigos con un script.
+- Decidir si se mantiene un acceso gratuito de prueba y por cuánto.
+
+**Criterios de aceptación**
+
+- [ ] Un código inválido no revela si existe.
+- [ ] Dos códigos distintos no comparten cupo.
+- [ ] El límite persiste entre instancias y reinicios.
+- [ ] Un código revocado deja de funcionar en la siguiente consulta.
+- [ ] Ningún código en claro en la base ni en los logs.
 
 ---
 
