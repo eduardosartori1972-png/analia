@@ -293,23 +293,25 @@ evals contra el proveedor real, DHL real en rojo, cámara y análisis automátic
 1. **Landing institucional** (Etapa 8) — **prioridad inmediata**.
 2. **Tutoriales** — cómo subir una captura, cómo sacarle una foto a la pantalla de la PC y
    qué significa cada veredicto.
-3. **Sistema de cobro** — pack de 100 usos a $8.000, pago único (definido el
-   2026-12-22); falta definir el medio de pago.
+3. **Sistema de cobro** — pack de 100 usos a $8.000, pago único y sin vencimiento, con
+   Mercado Pago (Checkout Pro) (cerrado el 2026-12-22).
 4. **Recomendaciones de 10 a 15 segundos** en los videos habituales de los canales de
    ANSES.
 
-**Decisiones que hay que resolver antes de cobrar**
+**Modelo de cobro (cerrado el 2026-12-22)**
 
-- **El código de acceso:** hoy la app está cerrada con `ANALYZE_ACCESS_CODE` (un único
-  código compartido). Para vender hay que quitarlo o convertirlo en una licencia por
-  cliente; un código único no sirve ni para cobrar ni para medir.
-- **Cuentas o no:** ADR-006 dice "sin cuentas", pero el cobro necesita identificar a quien
-  paga. Hay que elegir entre cuentas mínimas, licencias por código o acceso por link de
-  pago, y revisar ADR-006.
-- **Límites:** el rate limit y la cuota mensual son en memoria y solo corren en modo
-  abierto. Producción comercial necesita un límite por usuario/cliente y persistente.
+- **Producto:** pack de **100 usos a $8.000**, pago único, **sin vencimiento**.
+- **Medio de pago:** **Mercado Pago, Checkout Pro**.
+- **Licencia:** un código individual por compra; los usos se persisten en Supabase y el
+  código se asocia al correo de entrega y a la referencia de pago (Etapa 9). No hay
+  cuentas de usuario.
+- **Código de la prueba:** `ANALYZE_ACCESS_CODE` queda solo para la prueba privada y
+  soporte; la venta usa la licencia por código.
+
+**Pendientes antes de cobrar**
+
 - **Legal:** la política de privacidad y el inventario de datos tienen que incluir los datos
-  de pago y del procesador; condiciones de servicio, reembolsos y facturación. La revisión
+  de pago y de Mercado Pago; condiciones de servicio, reembolsos y facturación. La revisión
   de la Ley 25.326 sigue pendiente.
 - **Comunicación:** Naisa es una herramienta independiente. No se puede sugerir respaldo
   ni afiliación de ANSES, ni usar su identidad visual; los videos de recomendación tienen
@@ -342,7 +344,7 @@ padres**.
 | --------------- | ------------------------------------------------- | --------------------------------------------------------------------------------- |
 | Formato         | extensión de Chrome + WhatsApp                    | app web mobile-first, se usa desde el navegador del celular                       |
 | Qué analiza     | links, CBU y capturas                             | capturas y fotos de mensajes, correos o ventanas                                  |
-| Precio          | $5.000/mes individual; $12.000/mes pack padres    | $8.000 por pack de 100 usos, pago único                                           |
+| Precio          | $5.000/mes individual; $12.000/mes pack padres    | $8.000 por pack de 100 usos, pago único, sin vencimiento                          |
 | Distribución    | 3 usuarios en Chrome Web Store; ~113 en Instagram | ~560.000 suscriptores en YouTube (medición anterior de los dos canales: ~576.000) |
 | Fundador        | Norberto Germán Aguilar                           | Eduardo Sartori y equipo                                                          |
 | Posicionamiento | herramienta de análisis                           | "tu segunda opinión": más humana y cercana                                        |
@@ -353,7 +355,8 @@ padres**.
    segundos dentro de videos que la audiencia ya mira.
 2. **Producto para el público:** app web mobile-first con cámara y galería, sin extensión
    de Chrome.
-3. **Precio simple:** pack de 100 usos a $8.000, pago único, sin suscripción mensual.
+3. **Precio simple:** pack de 100 usos a $8.000, pago único, sin vencimiento y sin
+   suscripción mensual; el cobro va por Mercado Pago (Checkout Pro).
 4. **Lenguaje:** "tu segunda opinión"; sin tecnicismos y sin prometer protección.
 
 **Lectura**
@@ -476,40 +479,44 @@ por compra, no un código compartido—. Los límites de uso se persisten en **S
 Como paso intermedio, antes de Supabase, se puede usar un límite en **memoria + cookie**
 por dispositivo.
 
-**Producto (definido el 2026-12-22):** pack de **100 usos a $8.000**, pago único. El cupo
-es por licencia; el medio de pago y si el pack vence quedan por definir.
+**Cobro (cerrado el 2026-12-22):** pack de **100 usos a $8.000**, pago único, **sin
+vencimiento**. Medio de pago: **Mercado Pago (Checkout Pro)**. El cupo es por licencia.
 
 **Alcance**
 
 1. **Emisión:** código aleatorio de 12+ caracteres, guardado como hash; estado (activa,
-   vencida, revocada), plan, alta, vencimiento, contacto y referencia de pago.
-2. **Alta y cobro:** alta manual mientras no haya pasarela; después, webhook de pago →
-   emisión → envío por correo.
+   agotada, revocada), pack comprado, usos, alta, contacto y referencia de pago.
+2. **Alta y cobro:** con **Mercado Pago Checkout Pro** se crea una preferencia por pack; el
+   webhook de pago aprobado emite el código y lo envía por correo. Hasta que la integración
+   esté lista, alta manual.
 3. **Validación en la app:** reemplaza a `ANALYZE_ACCESS_CODE`. La cookie firmada lleva el
    id de la licencia en vez de un sí/no; un código abre una sesión de esa licencia.
-4. **Límites persistentes:** cupo de usos por licencia en Supabase (el pack vendido: 100
-   usos) y gasto estimado. Para uso comercial no alcanza con contadores en memoria.
+4. **Límites persistentes:** cupo de usos por licencia en Supabase (100 usos por pack, sin
+   vencimiento) y gasto estimado. Para uso comercial no alcanza con contadores en memoria.
 5. **Paso intermedio:** memoria + cookie por dispositivo. No se comparte entre instancias y
    se pierde al borrar la cookie: sirve para las primeras pruebas, no para vender.
 6. **Seguridad:** comparación en tiempo constante, límite de intentos por IP, sin enumerar
    códigos, revocación y rotación desde el panel.
 7. **Retirar o arrinconar** `ANALYZE_ACCESS_CODE` (solo desarrollo y soporte). Revisar
    ADR-006 (cuentas) y ADR-013 (código único compartido).
-8. **Legal:** la licencia y los datos de pago entran en `PRIVACY.md` y `DATA-INVENTORY.md`;
-   faltan términos, reembolsos y facturación.
+8. **Legal:** la licencia y los datos de pago entran en `PRIVACY.md` y `DATA-INVENTORY.md`
+   (Mercado Pago: referencia del pago, estado y correo del pagador si corresponde; Naisa no
+   guarda datos de tarjeta); faltan términos, reembolsos y facturación.
 
 **Antes de construirla**
 
-- Elegir procesador de pago (el producto ya está definido: pack de 100 usos a $8.000, pago
-  único).
-- Definir si el pack vence o los usos no tienen fecha.
-- Definir qué datos del cliente se guardan y quién los ve.
+- Integrar Checkout Pro: preferencia, `back_urls`, webhook firmado, conciliación y envío
+  del código.
+- Definir qué datos del comprador se guardan (correo, referencia de pago) y quién los ve.
 - Decidir si hay panel de administración o se emiten códigos con un script.
 - Decidir si se mantiene un acceso gratuito de prueba y por cuánto.
 
 **Criterios de aceptación**
 
 - [ ] Un código inválido no revela si existe.
+- [ ] Un pago aprobado emite un solo código; un webhook repetido no duplica licencias.
+- [ ] Un pago pendiente o rechazado no emite código.
+- [ ] Un pack agotado (100 usos) deja de permitir consultas, sin importar la fecha.
 - [ ] Dos códigos distintos no comparten cupo.
 - [ ] El límite persiste entre instancias y reinicios.
 - [ ] Un código revocado deja de funcionar en la siguiente consulta.

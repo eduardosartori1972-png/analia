@@ -65,7 +65,8 @@
 > comercial identificado es una extensión de Chrome con muy poca tracción (3 usuarios) y
 > suscripción mensual ($5.000 individual / $12.000 pack padres). Las ventajas de Naisa son
 > de distribución y producto: ~560.000 suscriptores en YouTube, app web mobile-first, pack
-> de 100 usos a $8.000 (pago único) y un posicionamiento más humano ("tu segunda opinión").
+> de 100 usos a $8.000 (pago único, sin vencimiento; Mercado Pago Checkout Pro) y un
+> posicionamiento más humano ("tu segunda opinión").
 > Ver `PLAN.md` → "Análisis de competencia".
 >
 > **Implicancia para este texto:** "Quiénes somos" no nombra ni compara con nadie. El
