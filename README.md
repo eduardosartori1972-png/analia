@@ -60,7 +60,7 @@ incluida la rotación, está en [`docs/KEY-ROTATION.md`](docs/KEY-ROTATION.md).
   mensual.
 - Capa de seguridad: el límite final lo escribe el sistema, no el modelo; seis reglas
   descartan respuestas con promesas absolutas o instrucciones de clic.
-- Resultado en pantalla: veredicto, "qué veo", "qué conviene hacer", bloque de
+- Resultado en pantalla: veredicto, "qué conviene hacer", "qué veo", bloque de
   derivación cuando hay riesgo bancario y límite explícito.
 - Corpus de evaluación con cuatro capturas sintéticas: legítimo, sospechoso, ambiguo e
   inyección.
@@ -181,7 +181,7 @@ más condicionan el código:
 3. `pnpm dev` y abrir `/` (landing) y `/app` en un Android a 360 px.
 4. Entrar a `/app` con el código (`ELS2027` en `ANALYZE_ACCESS_CODE`), subir una captura o
    usar "Sacar una foto": el análisis arranca solo y debe aparecer el veredicto con "qué
-   veo", "qué conviene hacer" y el límite.
+   conviene hacer", "qué veo" y el límite.
 5. Probar los cuatro estados del fake:
    `ANALYZE_FAKE_SCENARIO=legitimo|sospechoso|ambiguo|error pnpm dev`.
 6. Probar con el texto del sistema al 200 % y con TalkBack.

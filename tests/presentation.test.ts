@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Verdict } from "@/lib/analysis/contract";
-import { VERDICT_PRESENTATION } from "@/lib/analysis/presentation";
+import { VERDICT_PRESENTATION, combineTitleAndSummary } from "@/lib/analysis/presentation";
 
 const VERDICTS: Verdict[] = [
   "sin_señales_visibles",
@@ -18,10 +18,18 @@ describe("presentación del veredicto", () => {
     }
   });
 
-  it("ninguna etiqueta promete seguridad", () => {
-    for (const verdict of VERDICTS) {
-      expect(VERDICT_PRESENTATION[verdict].label).not.toMatch(/\bseguro\b|\bsegura\b/i);
+  it("ninguna etiqueta afirma que algo sea seguro", () => {
+    const labels = VERDICTS.map((verdict) => VERDICT_PRESENTATION[verdict].label);
+
+    for (const label of labels) {
+      // La única etiqueta que usa la palabra es la que aclara que no se puede saber.
+      if (label === "No puedo saber si es segura") continue;
+      expect(label).not.toMatch(/segur[oa]/i);
     }
+  });
+
+  it("el veredicto sin información usa la etiqueta nueva", () => {
+    expect(VERDICT_PRESENTATION.no_pude_analizar.label).toBe("No puedo saber si es segura");
   });
 
   it("cada veredicto tiene un tono propio", () => {
@@ -32,5 +40,15 @@ describe("presentación del veredicto", () => {
   it("el veredicto más grave es el único con tono de peligro", () => {
     const dangerous = VERDICTS.filter((verdict) => VERDICT_PRESENTATION[verdict].tone === "danger");
     expect(dangerous).toEqual(["altamente_probable_estafa"]);
+  });
+
+  it("une título y explicación sin duplicar el punto", () => {
+    expect(
+      combineTitleAndSummary("No tengo suficiente información", "La captura está cortada."),
+    ).toBe("No tengo suficiente información. La captura está cortada.");
+    expect(
+      combineTitleAndSummary("No tengo suficiente información.", "La captura está cortada."),
+    ).toBe("No tengo suficiente información. La captura está cortada.");
+    expect(combineTitleAndSummary("Solo título", "")).toBe("Solo título");
   });
 });

@@ -76,7 +76,7 @@ Naisa mira la imagen y te dice si ve señales de estafa o no. Tarda unos segundo
 
 **Paso 4: Leé el veredicto**
 Vas a ver un veredicto en color: verde (no veo señales de estafa), amarillo (hay señales
-sospechosas), rojo (parece una estafa) o gris (no pude analizarla). Cada uno viene con una
+sospechosas), rojo (parece una estafa) o gris (no puedo saber si es segura). Cada uno viene con una
 explicación y una recomendación de qué hacer.
 
 **Paso 5: ¿No sabés cómo sacar una captura?**

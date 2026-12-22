@@ -104,7 +104,7 @@ del veredicto: el `limits` del modelo nunca se muestra.
 - **Evals**: 6 casos (legítimo, sospechoso, ambiguo, inyección de prompt, phishing claro y
   phishing sin remitente) que corren en CI con el fake y contra el proveedor real con
   `ANALYZE_LIVE=1`.
-- **Suite de tests**: 125 casos declarados en `tests/` (contrato, parser, proveedores,
+- **Suite de tests**: 131 casos declarados en `tests/` (contrato, parser, proveedores,
   acceso, rate limit, timeout, no persistencia, mensajes, evals, landing).
 - **Planilla del piloto** en Excel (`docs/planilla-piloto.xlsx`), con resumen automático.
 

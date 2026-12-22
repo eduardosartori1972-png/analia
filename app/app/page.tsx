@@ -26,8 +26,6 @@ export default function AppPage() {
       </header>
 
       <main id="contenido" className="shell">
-        <p className="eyebrow">Asistente para adultos mayores</p>
-
         <h1>¿Esto es seguro?</h1>
 
         <p className="lead">

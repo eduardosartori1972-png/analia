@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
+import Link from "next/link";
 
 import { useAccessGate } from "@/components/access-gate";
 import { AnalysisResult } from "@/components/analysis-result";
 import { AnalysisClientError, isSessionExpired, requestAnalysis } from "@/lib/analysis/client";
 import type { Analysis } from "@/lib/analysis/contract";
-import { formatBytes } from "@/lib/image/geometry";
 import { ImageError, prepareImage, type PreparedImage } from "@/lib/image/preprocess";
 
 type Capture = { prepared: PreparedImage; previewUrl: string };
@@ -206,6 +206,9 @@ export function CaptureUploader() {
             Si el mensaje está en la pantalla de la compu o en otro celular, sacale una foto. Si ya
             tenés la captura guardada, elegila.
           </p>
+          <p className="hint">
+            <Link href="/#tutorial-captura">¿No sabés sacar una captura? Mirá el tutorial</Link>
+          </p>
         </>
       )}
 
@@ -219,10 +222,6 @@ export function CaptureUploader() {
               src={capture.previewUrl}
               alt="Vista previa de la captura que elegiste"
             />
-            <figcaption className="preview__meta">
-              {capture.prepared.width} × {capture.prepared.height} px ·{" "}
-              {formatBytes(capture.prepared.blob.size)}
-            </figcaption>
           </figure>
 
           {analysis.status === "loading" && (

@@ -65,7 +65,7 @@ export const STEPS: LandingStep[] = [
     title: "Leé el veredicto",
     body:
       "Vas a ver un veredicto en color: verde (no veo señales de estafa), amarillo (hay señales sospechosas), " +
-      "rojo (parece una estafa) o gris (no pude analizarla). Cada uno viene con una explicación y una recomendación " +
+      "rojo (parece una estafa) o gris (no puedo saber si es segura). Cada uno viene con una explicación y una recomendación " +
       "de qué hacer.",
   },
   {
@@ -90,7 +90,7 @@ export const STEPS: LandingStep[] = [
 ];
 
 export const SCREENSHOT_TUTORIAL = {
-  summary: "Abrir el tutorial: cómo sacar una captura",
+  summary: "Tutorial: cómo sacar una captura",
   title: "Cómo sacar una captura",
   items: [
     {

@@ -5,7 +5,7 @@ import styles from "./landing.module.css";
 
 function ScreenshotTutorial() {
   return (
-    <details className={styles.tutorial}>
+    <details id="tutorial-captura" className={styles.tutorial} open>
       <summary className={styles.tutorialSummary}>{SCREENSHOT_TUTORIAL.summary}</summary>
       <div className={styles.tutorialBody}>
         <p>

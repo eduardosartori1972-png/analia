@@ -115,13 +115,26 @@
 .ctaButton {
   width: 100%;
   max-width: 26rem;
+  text-decoration: none;
+}
+
+.ctaButton:hover,
+.ctaButton:visited {
+  color: var(--color-on-brand);
+  text-decoration: none;
 }
 
 .ctaNote {
   margin: 0;
   max-width: 58ch;
-  color: var(--color-text-muted);
-  font-size: 1.0625rem;
+  padding: 0.875rem 1rem;
+  background-color: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  border-left-width: 6px;
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: 1.125rem;
+  line-height: 1.5;
 }
 
 .ctaNote a {

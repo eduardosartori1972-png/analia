@@ -52,6 +52,7 @@ describe("contenido de la landing", () => {
     expect(step).toContain("amarillo");
     expect(step).toContain("rojo");
     expect(step).toContain("gris");
+    expect(step).toContain("no puedo saber si es segura");
   });
 
   it("el paso final no invita a compartir el mensaje con Naisa", () => {
