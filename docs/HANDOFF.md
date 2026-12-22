@@ -94,9 +94,9 @@ del veredicto: el `limits` del modelo nunca se muestra.
   HttpOnly firmada de 7 días, 10 intentos cada 10 min, sin límites de uso para testers.
 - **Página de privacidad publicada**: proveedor, retención de 30 días, no entrenamiento,
   responsable, contacto y derechos (incluye reclamo ante la AAIP).
-- **Landing institucional** en `/`, con la app en `/app` (ADR-018): secciones Quiénes
-  somos, Cómo funciona, Dudas de seguridad y Privacidad; botón "Probar Naisa" con nota de
-  prueba privada.
+- **Landing institucional** en `/`, con la app en `/app` (ADR-018): secciones Cómo funciona,
+  Quiénes somos, Dudas de seguridad y Privacidad; botón "Probar Naisa" con nota de prueba
+  privada.
 - **CSP con nonce** por request, más `nosniff`, `Referrer-Policy`, `X-Frame-Options`,
   `Permissions-Policy`.
 - **Errores amables**: todo mensaje visible sale de `USER_MESSAGES`; nunca se filtran

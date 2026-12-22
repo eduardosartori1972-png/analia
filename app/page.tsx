@@ -35,8 +35,8 @@ export default function LandingPage() {
       <LandingHeader />
       <main id="contenido" className={styles.page}>
         <LandingHero />
-        <LandingAbout />
         <LandingHow />
+        <LandingAbout />
         <LandingFaq />
         <LandingPrivacy />
         <LandingFinalCta />

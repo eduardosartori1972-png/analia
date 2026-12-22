@@ -16,8 +16,9 @@
   (`ANALYZE_ACCESS_CODE`). **No se publica en la landing ni viaja en la URL del botón**:
   el botón va a `/app`, donde la puerta pide el código. Un código en la URL es público y
   queda en el historial y en los logs.
-- **Secciones:** Quiénes somos · Cómo funciona (camino de tutoriales) · Dudas de seguridad ·
-  Privacidad. Más encabezado, hero, cierre con CTA y pie.
+- **Secciones:** Cómo funciona (camino de tutoriales) · Quiénes somos · Dudas de seguridad ·
+  Privacidad. **Orden actualizado el 2026-12-22:** primero qué hace la app, después quién
+  está detrás, para reducir la fricción. Más encabezado, hero, cierre con CTA y pie.
 - **Estilo:** la misma paleta y tipografía de la app (verde profundo, fondos pastel,
   cuerpo de 20 px, botones de 64 px). Sin animaciones, sin imágenes decorativas
   pesadas, sin terceros.
@@ -262,7 +263,7 @@ usando los tokens existentes:
    `Usar Naisa` + `robots noindex`; quitar el `robots` global del layout; actualizar los
    links que apuntan a `/` (privacidad, pie de la app). **La landing y el movimiento van
    en el mismo commit**: no debe haber un estado intermedio con `/` vacío.
-4. **Componentes y estilos:** header, hero, quiénes somos, cómo funciona + tutorial, FAQ,
+4. **Componentes y estilos:** header, hero, cómo funciona + tutorial, quiénes somos, FAQ,
    privacidad, cierre y pie; `landing.module.css`.
 5. **Página `/`:** composición, `metadata` (title, description, OG, canonical, robots
    index), `dynamic = "force-dynamic"`; enlazar `/app` y `/privacidad`.

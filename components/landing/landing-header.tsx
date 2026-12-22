@@ -10,8 +10,8 @@ export function LandingHeader() {
           Naisa
         </Link>
         <nav aria-label="Secciones de la página" className={styles.nav}>
-          <a href="#quienes-somos">Nosotros</a>
           <a href="#como-funciona">Cómo funciona</a>
+          <a href="#quienes-somos">Nosotros</a>
           <a href="#dudas">Dudas</a>
           <a href="#privacidad">Privacidad</a>
         </nav>

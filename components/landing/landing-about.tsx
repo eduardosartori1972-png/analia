@@ -5,7 +5,7 @@ import styles from "./landing.module.css";
 
 export function LandingAbout() {
   return (
-    <LandingSection id="quienes-somos" title={ABOUT_TITLE} tone="plain">
+    <LandingSection id="quienes-somos" title={ABOUT_TITLE} tone="white">
       <div className={styles.aboutText}>
         {ABOUT_PARAGRAPHS.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>

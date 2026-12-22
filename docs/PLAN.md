@@ -382,8 +382,7 @@ un informe de piloto: el piloto se descartó.
   código de acceso."
 - El código de la prueba privada es `ELS2027`, configurado en Vercel; no se publica en la
   landing ni viaja en la URL.
-- Secciones: Quiénes somos · Cómo funciona (camino de tutoriales) · Dudas de seguridad ·
-  Privacidad.
+- Secciones: Cómo funciona · Quiénes somos · Dudas de seguridad · Privacidad.
 - Estilo coherente con la app: paleta pastel, botones grandes, texto legible.
 
 > La numeración salta de la 6 a la 8: la Etapa 7 (cierre del piloto) queda sin alcance
@@ -396,9 +395,9 @@ detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de sub
 
 1. **Encabezado y hero** — "Naisa. Tu segunda opinión.", botón "Probar Naisa" → `/app` y
    la nota de prueba privada con el correo.
-2. **Quiénes somos** — historia de los canales, por qué se creó la herramienta, quién
+2. **Cómo funciona** — los 7 pasos y el tutorial de captura en el paso 5.
+3. **Quiénes somos** — historia de los canales, por qué se creó la herramienta, quién
    responde.
-3. **Cómo funciona** — los 7 pasos y el tutorial de captura en el paso 5.
 4. **Dudas de seguridad** — 6 preguntas frecuentes.
 5. **Privacidad** — 4 bloques, enlace a `/privacidad` y contacto.
 6. **Cierre** — CTA grande con la misma nota de prueba.

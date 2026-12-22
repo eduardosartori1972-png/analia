@@ -26,7 +26,7 @@ function ScreenshotTutorial() {
 
 export function LandingHow() {
   return (
-    <LandingSection id="como-funciona" title={STEPS_TITLE} tone="mint">
+    <LandingSection id="como-funciona" title={STEPS_TITLE} tone="plain">
       <ol className={styles.steps}>
         {STEPS.map((step, index) => (
           <li key={step.title} className={styles.step}>
