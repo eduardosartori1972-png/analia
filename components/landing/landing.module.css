@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Landing institucional (Etapa 8). Usa los tokens de globals.css; agrega
+   fondos pastel y tipografía grande. Móvil primero, una columna.
+   ========================================================================== */
+
+.page {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Encabezado ------------------------------------------------------------- */
+
+.header {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.headerInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.25rem;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0.75rem 1.25rem;
+}
+
+.brand {
+  color: var(--color-brand-strong);
+  font-size: 1.5rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.25rem 0;
+  color: var(--color-text);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* Hero ------------------------------------------------------------------- */
+
+.hero {
+  padding: 2.5rem 0 3rem;
+  background-color: #eef4f1;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1.25rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--color-brand-strong);
+  font-size: clamp(2.25rem, 9vw, 3.25rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.heroLead {
+  margin: 0;
+  max-width: 54ch;
+  font-size: 1.25rem;
+}
+
+.trust {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+/* CTA reutilizable ------------------------------------------------------- */
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.ctaButton {
+  width: 100%;
+  max-width: 26rem;
+}
+
+.ctaNote {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+}
+
+.ctaNote a {
+  color: var(--color-brand-strong);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Secciones -------------------------------------------------------------- */
+
+.section {
+  padding: 3rem 0;
+  scroll-margin-top: 1rem;
+}
+
+.plain {
+  background-color: var(--color-bg);
+}
+
+.mint {
+  background-color: #eef4f1;
+}
+
+.white {
+  background-color: var(--color-surface);
+}
+
+.sectionInner {
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 0 1.25rem;
+}
+
+.sectionTitle {
+  margin: 0 0 1.25rem;
+  color: var(--color-brand-strong);
+  font-size: clamp(1.625rem, 5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+/* Quiénes somos ---------------------------------------------------------- */
+
+.aboutText {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.aboutText p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 1.25rem;
+}
+
+.tagline {
+  color: var(--color-brand-strong);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+/* Cómo funciona ---------------------------------------------------------- */
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+}
+
+.stepNumber {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 999px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stepBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.stepText {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.125rem;
+}
+
+/* Tutorial de captura ---------------------------------------------------- */
+
+.tutorial {
+  max-width: 60ch;
+  margin-top: 0.5rem;
+  background-color: #fdf8ee;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.tutorialSummary {
+  padding: 0.875rem 1rem;
+  color: var(--color-brand-strong);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.tutorialBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1rem 1rem;
+}
+
+.tutorialBody p,
+.tutorialBody li {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 1.0625rem;
+}
+
+.tutorialList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+/* Dudas de seguridad ----------------------------------------------------- */
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.faqSummary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.125rem;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faqSummary::-webkit-details-marker {
+  display: none;
+}
+
+.faqSummary::after {
+  content: "+";
+  flex: none;
+  color: var(--color-brand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.faq[open] .faqSummary::after {
+  content: "−";
+}
+
+.faqAnswer {
+  margin: 0;
+  padding: 0 1.125rem 1.125rem;
+  max-width: 62ch;
+  font-size: 1.125rem;
+}
+
+/* Privacidad ------------------------------------------------------------- */
+
+.privacyGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.privacyBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.25rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+}
+
+.privacyTitle {
+  margin: 0;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.privacyBody {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.privacyMore {
+  margin: 1.5rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.privacyContact {
+  margin: 0.75rem 0 0;
+  max-width: 60ch;
+  font-size: 1.1875rem;
+}
+
+/* Cierre ----------------------------------------------------------------- */
+
+.ctaText {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 1.25rem;
+}
+
+/* Pie -------------------------------------------------------------------- */
+
+.footer {
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.footerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: 2rem 1.25rem 3rem;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.footerBrand {
+  margin: 0;
+  color: var(--color-brand-strong);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.footerNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.footerNav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.footerNote,
+.footerCopy {
+  margin: 0;
+}
+
+.footerNote {
+  max-width: 62ch;
+}
+
+/* Pantallas más grandes -------------------------------------------------- */
+
+@media (min-width: 48rem) {
+  .headerInner {
+    padding: 1rem 2rem;
+  }
+
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .heroInner,
+  .sectionInner,
+  .footerInner {
+    padding-inline: 2rem;
+  }
+
+  .section {
+    padding: 4rem 0;
+  }
+
+  .privacyGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

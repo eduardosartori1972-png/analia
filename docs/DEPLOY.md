@@ -39,20 +39,21 @@ git push -u origin main
 En **Settings → Environment Variables**, cargar para **Production** y **Preview**
 (marcar también Development si se usa `vercel dev`):
 
-| Nombre                       | Valor                | Notas                                                          |
-| ---------------------------- | -------------------- | -------------------------------------------------------------- |
-| `ANALYZE_PROVIDER`           | `openai`             |                                                                |
-| `ANALYZE_API_KEY`            | la clave real        | marcar **Sensitive**: no se puede leer después                 |
-| `ANALYZE_MODEL`              | `gpt-6-luna`         | nombre exacto del modelo en tu cuenta                          |
-| `ANALYZE_ACCESS_CODE`        | el código del piloto | sin esto el acceso queda abierto; en producción es obligatorio |
-| `ANALYZE_ACCESS_SECRET`      | 32+ caracteres       | firma la cookie; si falta se usa el código                     |
-| `ANALYZE_MAX_TOKENS`         | `4096`               | espacio para la respuesta (`max_completion_tokens`)            |
-| `ANALYZE_REASONING_EFFORT`   | `none`               | `none` o `low`; más razonamiento encarece cada consulta        |
-| `ANALYZE_COST_PER_CALL_USD`  | `0.00048`            | habilita el tope por presupuesto                               |
-| `ANALYZE_MONTHLY_LIMIT`      | `100`                | solo aplica en modo abierto (sin código)                       |
-| `ANALYZE_MONTHLY_BUDGET_USD` | `3`                  | solo aplica en modo abierto                                    |
-| `ANALYZE_FALLBACK_PROVIDER`  | `none`               | cambiar a `openai` recién cuando exista su clave               |
-| `ANALYZE_RATE_LIMIT`         | `30`                 | solo aplica en modo abierto                                    |
+| Nombre                       | Valor               | Notas                                                         |
+| ---------------------------- | ------------------- | ------------------------------------------------------------- |
+| `ANALYZE_PROVIDER`           | `openai`            |                                                               |
+| `ANALYZE_API_KEY`            | la clave real       | marcar **Sensitive**: no se puede leer después                |
+| `ANALYZE_MODEL`              | `gpt-6-luna`        | nombre exacto del modelo en tu cuenta                         |
+| `ANALYZE_ACCESS_CODE`        | `ELS2027`           | código de la prueba privada; sin esto el acceso queda abierto |
+| `ANALYZE_ACCESS_SECRET`      | 32+ caracteres      | firma la cookie; si falta se usa el código                    |
+| `ANALYZE_MAX_TOKENS`         | `4096`              | espacio para la respuesta (`max_completion_tokens`)           |
+| `ANALYZE_REASONING_EFFORT`   | `none`              | `none` o `low`; más razonamiento encarece cada consulta       |
+| `ANALYZE_COST_PER_CALL_USD`  | `0.00048`           | habilita el tope por presupuesto                              |
+| `ANALYZE_MONTHLY_LIMIT`      | `100`               | solo aplica en modo abierto (sin código)                      |
+| `ANALYZE_MONTHLY_BUDGET_USD` | `3`                 | solo aplica en modo abierto                                   |
+| `ANALYZE_FALLBACK_PROVIDER`  | `none`              | cambiar a `openai` recién cuando exista su clave              |
+| `ANALYZE_RATE_LIMIT`         | `30`                | solo aplica en modo abierto                                   |
+| `SITE_URL`                   | `https://naisa.app` | dominio público para metadataBase, canonical y Open Graph     |
 
 Reglas:
 
@@ -62,6 +63,8 @@ Reglas:
 - Cambiar una variable **no** reinicia el deployment: hay que redeployar.
 - Con código configurado, los límites de uso no se aplican: el gasto se controla con el
   **límite de facturación del panel de OpenAI** y rotando el código.
+- Después del deploy, `/` es la landing institucional y `/app` es la app. Si `SITE_URL`
+  no está cargada, se usa `https://naisa.app`.
 
 ## Paso 4 — deploy de preview
 

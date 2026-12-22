@@ -4,6 +4,8 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Privacidad",
   description: "Qué hace Naisa con tus capturas y qué no hace.",
+  alternates: { canonical: "/privacidad" },
+  robots: { index: true, follow: true },
 };
 
 // La CSP usa un nonce por request (ADR-011): la página tiene que renderizarse en
@@ -98,13 +100,13 @@ export default function PrivacidadPage() {
           </p>
 
           <p>
-            <Link href="/">Volver al inicio</Link>
+            <Link href="/">Volver a Naisa</Link> · <Link href="/app">Probar Naisa</Link>
           </p>
         </div>
       </main>
 
       <footer className="footer">
-        <p>Naisa · Piloto</p>
+        <p>Naisa</p>
         <p>Última actualización: 31 de octubre de 2026</p>
       </footer>
     </>

@@ -1,9 +1,9 @@
-# Landing institucional — plan de implementación
+# Landing institucional — plan e implementación
 
-> **Estado: plan cerrado, sin código (2026-12-21).** Es el primer entregable del
-> lanzamiento comercial (Etapa 8). Este documento tiene los textos aprobados, la
-> estructura de páginas y componentes, los estilos, el plan de implementación y las
-> decisiones editoriales que conviene resolver antes de codear.
+> **Estado: implementada (2026-12-21).** Falta cargar `ANALYZE_ACCESS_CODE=ELS2027` en
+> Vercel, redeployar y probar en un celular. Los textos finales viven en
+> `lib/content/landing.ts`; este documento conserva el plan, las decisiones editoriales y
+> los criterios de aceptación.
 
 ## 1. Decisiones cerradas
 
@@ -63,8 +63,8 @@
 ### 2.3 Cómo funciona
 
 **Paso 1: ¿Te llegó un mensaje raro?**
-Si te llegó un mensaje que no esperabas, no lo borres. Naisa te ayuda a entender si es
-seguro o no.
+Si te llegó un mensaje que no esperabas, no lo borres. Naisa te ayuda a entender si tiene
+señales de estafa.
 
 **Paso 2: Subí una captura o sacá una foto**
 Entrá a Naisa, tocá "Subir una captura" (si ya tenés la imagen guardada) o "Sacar una
@@ -75,8 +75,8 @@ Naisa mira la imagen y te dice si ve señales de estafa o no. Tarda unos segundo
 
 **Paso 4: Leé el veredicto**
 Vas a ver un veredicto en color: verde (no veo señales de estafa), amarillo (hay señales
-sospechosas) o rojo (parece una estafa). Cada uno viene con una explicación y una
-recomendación de qué hacer.
+sospechosas), rojo (parece una estafa) o gris (no pude analizarla). Cada uno viene con una
+explicación y una recomendación de qué hacer.
 
 **Paso 5: ¿No sabés cómo sacar una captura?**
 Si no sabés cómo sacar una captura, en Naisa hay un tutorial. Y si el mensaje está en la
@@ -86,7 +86,7 @@ compu o en otro celular, sacale una foto con la cámara.
 Si tenés dudas, mostrale el resultado a alguien de tu familia o a un contacto que sepa de
 computadoras. Naisa es una segunda opinión, no un reemplazo del criterio.
 
-**Paso 7: Compartilo con Naisa**
+**Paso 7: Si el veredicto fue rojo o amarillo, no toques nada**
 Si el veredicto fue rojo o amarillo, no toques el link ni compartas datos. Verificá por el
 canal oficial de la empresa o institución.
 
@@ -123,17 +123,19 @@ servidores.
 
 ### 2.5 Privacidad
 
-**No te identificás para comprar.**
-Para usar Naisa no necesitás crear una cuenta, ni dar tu nombre, ni tu DNI. Solo necesitás
-un código de acceso (que te llega después del pago). No sabemos quién sos.
+**No tenés que crear una cuenta.**
+Para usar Naisa no necesitás crear una cuenta, ni dar tu nombre, ni tu DNI. En esta versión
+de prueba, el código de acceso se pide por correo. Cuando Naisa se pueda comprar, el pago
+lo va a procesar un medio de pago; Naisa no recibe ni guarda los datos de tu tarjeta.
 
-**No guardamos tus datos.**
-No hay cuentas, no hay perfiles, no hay historial de quién usó qué. Cada consulta es
-anónima. Naisa no guarda tus capturas en sus servidores.
+**No guardamos tus capturas.**
+No hay cuentas, no hay perfiles y no hay historial de lo que consultaste. No asociamos las
+consultas a tu nombre. Naisa no guarda tus capturas en sus servidores.
 
-**Las capturas se eliminan en 30 días.**
-La imagen viaja a un proveedor que la analiza y la conserva hasta 30 días para monitoreo de
-abuso. Después se borra. La copia original queda en tu teléfono.
+**Las capturas se conservan hasta 30 días.**
+La imagen viaja a un proveedor que la analiza, no la usa para entrenar modelos y la conserva
+hasta 30 días para monitoreo de abuso; puede conservarla más si la ley lo exige. Después se
+borra. La copia original queda en tu teléfono.
 
 **Tu criterio es tuyo.**
 Naisa no reemplaza tu juicio ni el de tu familia. Es una capa extra de claridad. Si tenés
@@ -142,25 +144,27 @@ dudas, siempre consultá con alguien de confianza o por el canal oficial.
 **¿Tenés más dudas?**
 Escribinos a analia.soporte@gmail.com y te respondemos.
 
-## 3. Revisión editorial antes de codear
+## 3. Revisión editorial (aplicada el 2026-12-21)
 
-Propuestas; ninguna está aplicada todavía. Cada una tiene un motivo concreto.
+Las propuestas 1 a 3 y 5 a 8 se aplicaron en `lib/content/landing.ts`. La propuesta 4
+(FAQ 6) se mantuvo con el texto original por decisión del responsable: "la elimina en un
+plazo máximo de 30 días". La propuesta 9 queda para cuando exista el cobro.
 
 | #   | Dónde           | Texto actual                                              | Cambio propuesto                                                                                                                  | Por qué                                                                                                                         |
 | --- | --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Paso 1          | "Naisa te ayuda a entender si es seguro o no."            | "Naisa te ayuda a entender si tiene señales de estafa."                                                                           | La app nunca dice "es seguro"; el máximo es "no veo señales". Evita prometer un veredicto binario.                              |
 | 2   | Paso 4          | "Verde…, amarillo… o rojo…"                               | Agregar "o gris (no pude analizarla)".                                                                                            | La app tiene cuatro veredictos; el gris es frecuente con capturas cortadas o ilegibles.                                         |
 | 3   | Paso 7 (título) | "Compartilo con Naisa"                                    | "Si el veredicto fue rojo o amarillo, no toques nada."                                                                            | El título no se corresponde con el texto y suena a compartir el mensaje con la app.                                             |
-| 4   | FAQ 6           | "la elimina en un plazo máximo de 30 días"                | "la conserva hasta 30 días (y puede conservarla más si la ley lo exige)".                                                         | `PRIVACY.md` dice "hasta 30 días" y contempla la excepción legal; "elimina" como garantía no es nuestra.                        |
+| 4   | FAQ 6           | "la elimina en un plazo máximo de 30 días"                | **Mantenido** por decisión del responsable (psicología del lenguaje: "elimina" transmite una acción concreta).                    | `PRIVACY.md` habla de hasta 30 días; la política completa cubre la excepción legal.                                             |
 | 5   | Privacidad 1    | "…(que te llega después del pago). No sabemos quién sos." | "En esta prueba, el código se entrega por correo. No te pedimos nombre, DNI ni datos de tarjeta para usarla."                     | El pago no existe todavía (Etapa 9); si escriben por el código, sabemos su correo.                                              |
 | 6   | Privacidad 2    | "No guardamos tus datos… Cada consulta es anónima."       | "No guardamos tus capturas ni un historial de consultas; no hay cuentas ni perfiles." + "No asociamos las consultas a tu nombre." | Se guardan correos de la prueba, logs de Vercel y la app registra veredicto y latencia. "No guardamos tus datos" no es literal. |
 | 7   | Privacidad 3    | Título "Las capturas se eliminan en 30 días"              | "Las capturas se conservan hasta 30 días".                                                                                        | Igual que 4: la política habla de retención máxima, no de una eliminación garantizada.                                          |
 | 8   | Privacidad      | Falta la promesa central y el enlace al detalle           | Agregar "no la usa para entrenar modelos" y "La política completa está en /privacidad".                                           | Es la promesa que sostiene el producto y debe coincidir con `PRIVACY.md`; el detalle legal va en la política.                   |
 | 9   | Privacidad      | "No te identificás para comprar"                          | Cuando exista el cobro: "El pago lo procesa [medio]; Naisa no recibe ni guarda datos de tu tarjeta."                              | Hoy no hay compra; cuando exista, el procesador conoce los datos de pago aunque Naisa no los pida.                              |
 
-**Afirmaciones a verificar antes de publicar:** "más de medio millón de personas" y "el
-ciberataque al PAMI, que expuso los datos de millones de jubilados". Si los datos son
-exactos, quedan; si no, se ajustan.
+**Afirmaciones verificadas (2026-12-21):** los canales suman ~576.000 suscriptores
+(414.000 + 161.000), así que "más de medio millón" es correcto. El ciberataque al PAMI
+ocurrió en agosto de 2023 y afectó a ~5 millones de afiliados.
 
 ## 4. Rutas y metadatos
 
@@ -277,28 +281,26 @@ docs. Un solo deploy al final.
 
 ## 8. Checklist antes de publicar
 
-- [ ] Revisión editorial aprobada y datos verificados.
-- [ ] Texto de la nota de prueba privada exacto, con el correo enlazado.
+- [x] Revisión editorial aprobada y datos verificados.
+- [x] Texto de la nota de prueba privada exacto, con el correo enlazado.
 - [ ] `ELS2027` cargado en Vercel y probado en el celular. (El código no aparece en la
       landing.)
-- [ ] `/` responde y lleva a `/app`; `/app` pide el código.
-- [ ] `/app` con `noindex`; `/` con `index`.
-- [ ] `/privacidad` coincide con lo que dice la landing.
-- [ ] Sin "es seguro", "protege", "100 %", "garantizado".
-- [ ] Tutorial de captura visible en el paso 5.
-- [ ] Aclaración de independencia en el pie (sin ANSES, bancos ni empresas).
+- [x] `/` responde y lleva a `/app`; `/app` pide el código.
+- [x] `/app` con `noindex`; `/` con `index`.
+- [x] `/privacidad` coincide con lo que dice la landing.
+- [x] Sin "es seguro", "protege", "100 %", "garantizado".
+- [x] Tutorial de captura visible en el paso 5.
+- [x] Aclaración de independencia en el pie (sin ANSES, bancos ni empresas).
 - [ ] Probado en Android real a 360 px, con JavaScript apagado y lector de pantalla.
-- [ ] Links viejos a `/` caen en la landing sin error.
-- [ ] Documentación actualizada y commit con mensaje claro.
+- [x] Links viejos a `/` caen en la landing sin error.
+- [x] Documentación actualizada y commit con mensaje claro.
 
-## 9. Decisiones abiertas
+## 9. Decisiones resueltas (2026-12-21)
 
-1. **Dominio definitivo** (`naisa.app` u otro) para `SITE_URL`, OG y canonical.
-2. **¿Se indexa también `/privacidad`?** Propuesta: sí, igual que la landing.
-3. **¿Tutorial dentro de la landing o página `/tutoriales`?** Propuesta: dentro de "Cómo
-   funciona" en esta primera versión; si se quiere compartir aparte, se crea la página
-   después con el mismo contenido.
-4. **¿Se publica la landing antes del cobro** con "escribinos para recibir un código", o
-   se espera a la Etapa 9. La propuesta es publicar ahora con la nota de prueba privada.
-5. **Historia y datos:** confirmar "medio millón", el ataque al PAMI y si se nombra el
-   canal.
+1. **Dominio:** `naisa.app`. Se configura con `SITE_URL` (por defecto
+   `https://naisa.app`).
+2. **Indexación:** `/` y `/privacidad` se indexan; `/app` no (ADR-018).
+3. **Tutorial:** dentro de "Cómo funciona" (paso 5).
+4. **Publicación:** ahora, con la nota de prueba privada.
+5. **Historia:** "más de medio millón" (canales ~576.000) y el ataque al PAMI (agosto de
+   2023, ~5 millones de afiliados) confirmados. El canal no se nombra en los textos.

@@ -23,6 +23,7 @@ por qué.
 | ADR-015 | Migración a `gpt-6-luna`: `max_completion_tokens` y `reasoning_effort` | Aceptada                | 2026-12-17 |
 | ADR-016 | El análisis arranca al subir la captura, sin botón de confirmación     | Aceptada                | 2026-12-17 |
 | ADR-017 | Galería y cámara como dos entradas de la misma captura                 | Aceptada                | 2026-12-18 |
+| ADR-018 | Landing institucional en `/` y app en `/app`                           | Aceptada                | 2026-12-21 |
 
 ---
 
@@ -701,3 +702,42 @@ eso hace falta apuntar la cámara y sacar una foto.
 - **Un solo input con `capture`:** fuerza la cámara y esconde la galería.
 - **`getUserMedia` y vista de cámara propia:** más código, permisos y fallas en navegadores
   viejos.
+
+---
+
+## ADR-018 — Landing institucional en `/` y app en `/app`
+
+**Estado:** aceptada · 2026-12-21
+
+### Contexto
+
+El lanzamiento comercial necesita una cara institucional (quién está detrás, qué hace
+Naisa, qué pasa con la captura) antes de pedir una imagen. Hasta ahora `/` era la app: una
+pantalla austera pensada para personas que ya la conocen. Una landing como página
+principal obliga a mover la app a otra ruta.
+
+### Decisión
+
+1. `/` es la landing institucional (server components, estática en contenido, dinámica por
+   el nonce de la CSP).
+2. La app se mueve a `/app`; el resto de las rutas (`/api/*`, `/privacidad`) no cambia.
+3. `/` y `/privacidad` se indexan; `/app` queda con `robots: noindex`.
+4. El dominio público se toma de `SITE_URL` (por defecto `https://naisa.app`) para
+   `metadataBase`, canonical y Open Graph.
+5. Los textos viven en `lib/content/landing.ts`; las reglas de privacidad salen de
+   `PRIVACY.md` y las pruebas impiden frases como "es seguro" o "100 %".
+6. Los enlaces viejos a `/` caen en la landing; desde ahí se llega a `/app` en un clic.
+
+### Consecuencias
+
+- Los links que apuntaban a la app en `/` (video v1, mensajes) ahora llevan a la landing.
+- Cualquier ruta de la app que se agregue en el futuro va bajo `/app`.
+- La landing no tiene estado de cliente: los desplegables son `<details>`.
+- Un cambio de dominio es una variable de entorno, no un cambio de código.
+
+### Alternativas descartadas
+
+- **Landing en `/inicio` con la app en `/`:** la URL que se comparte y se ve en los videos
+  sería la app, no la presentación.
+- **Subdominio separado:** duplica despliegue y certificados; la landing y la app comparten
+  diseño y contenido.

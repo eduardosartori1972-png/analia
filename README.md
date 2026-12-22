@@ -129,11 +129,15 @@ en un Android real.
 
 ```
 app/                 rutas (App Router)
+  page.tsx           landing institucional (Etapa 8)
+  app/               la app: puerta de acceso + subida
   api/analyze/       único endpoint que toca la imagen
   api/health/        healthcheck
-  privacidad/        política (borrador)
-components/          CaptureUploader y AnalysisResult (cliente)
+  privacidad/        política publicada
+components/          landing (server) + CaptureUploader y AnalysisResult (cliente)
 lib/
+  content/           textos de la landing
+  site.ts            dominio y metadatos del sitio
   analysis/          contrato, proveedores, endpoint helpers, rate limit
   safety/            lint de lenguaje, escalado, inyección (Etapa 3+)
   extract/           datos duros: links, teléfonos, remitentes (Etapa 4+)
@@ -174,9 +178,10 @@ más condicionan el código:
 
 1. `pnpm install --frozen-lockfile` en un clon limpio.
 2. `pnpm verify` (typecheck, lint, test, build, chequeo de bundle).
-3. `pnpm dev` y abrir `/` en un Android a 360 px.
-4. Subir una captura o usar "Sacar una foto": el análisis arranca solo y debe aparecer el
-   veredicto con "qué veo", "qué conviene hacer" y el límite.
+3. `pnpm dev` y abrir `/` (landing) y `/app` en un Android a 360 px.
+4. Entrar a `/app` con el código (`ELS2027` en `ANALYZE_ACCESS_CODE`), subir una captura o
+   usar "Sacar una foto": el análisis arranca solo y debe aparecer el veredicto con "qué
+   veo", "qué conviene hacer" y el límite.
 5. Probar los cuatro estados del fake:
    `ANALYZE_FAKE_SCENARIO=legitimo|sospechoso|ambiguo|error pnpm dev`.
 6. Probar con el texto del sistema al 200 % y con TalkBack.

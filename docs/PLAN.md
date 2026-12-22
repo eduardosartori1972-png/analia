@@ -369,10 +369,10 @@ sección queda como antecedente.
 
 ## Etapa 8 — Landing institucional (pre-comercialización)
 
-**Estado: en diseño, arranca el 2026-12-21.** Es el primer entregable del lanzamiento
-comercial. La estructura, los textos aprobados, los componentes, los estilos y el plan de
-implementación están en [`LANDING.md`](LANDING.md). Ya no depende de un informe de piloto:
-el piloto se descartó.
+**Estado: implementada (2026-12-21).** Falta cargar `ANALYZE_ACCESS_CODE=ELS2027` en
+Vercel, redeployar y probar en un celular real. La estructura, los textos aprobados, los
+componentes, los estilos y el plan están en [`LANDING.md`](LANDING.md). Ya no depende de
+un informe de piloto: el piloto se descartó.
 
 **Decisiones de diseño (2026-12-21):**
 
@@ -394,25 +394,24 @@ detrás, cómo se trata su imagen y qué hacer frente a una estafa, antes de sub
 
 **Secciones**
 
-1. **Encabezado y hero** — título, subtítulo, botón "Abrir Naisa" y línea de confianza.
-2. **Quiénes somos** — historia del canal, por qué se creó la herramienta, quién responde
-   (nombre y contacto).
-3. **Cómo funciona** — el recorrido de la imagen en lenguaje simple, con enlace a
-   `/privacidad`: se envía cifrada a OpenAI, no se entrena con ella, se conserva hasta 30
-   días y la copia original queda en el teléfono.
-4. **Dudas de seguridad** — preguntas frecuentes y guías breves sobre estafas frecuentes
-   (links falsos, códigos, "cambié de número", falsos envíos).
-5. **Cierre** — llamado a la acción con un botón grande, visible sin scrollear.
-6. **Pie** — contacto, privacidad y aclaración de independencia.
+1. **Encabezado y hero** — "Naisa. Tu segunda opinión.", botón "Probar Naisa" → `/app` y
+   la nota de prueba privada con el correo.
+2. **Quiénes somos** — historia de los canales, por qué se creó la herramienta, quién
+   responde.
+3. **Cómo funciona** — los 7 pasos y el tutorial de captura en el paso 5.
+4. **Dudas de seguridad** — 6 preguntas frecuentes.
+5. **Privacidad** — 4 bloques, enlace a `/privacidad` y contacto.
+6. **Cierre** — CTA grande con la misma nota de prueba.
+7. **Pie** — contacto, privacidad y aclaración de independencia.
 
 **Criterios de aceptación**
 
-- [ ] No promete protección ni seguridad; usa el mismo vocabulario que la app.
-- [ ] Lo que dice "Cómo funciona" coincide con `PRIVACY.md`, palabra por palabra en los datos.
-- [ ] Cada FAQ deriva a un canal oficial; nada de asesoramiento legal, médico ni financiero.
-- [ ] El botón lleva a la app en un toque, sin pasos intermedios.
-- [ ] Funciona en Android de gama baja, con lector de pantalla y con datos móviles.
-- [ ] Queda registrada la decisión sobre indexación: hoy todo el sitio está en `noindex`.
+- [x] No promete protección ni seguridad; usa el mismo vocabulario que la app.
+- [x] Lo que dice "Cómo funciona" coincide con `PRIVACY.md`, palabra por palabra en los datos.
+- [x] Cada FAQ deriva a un canal oficial; nada de asesoramiento legal, médico ni financiero.
+- [x] El botón lleva a la app en un toque, sin pasos intermedios.
+- [ ] Funciona en un Android real, con lector de pantalla y con datos móviles.
+- [x] Indexación registrada (ADR-018): `/` y `/privacidad` indexables, `/app` con `noindex`.
 
 **Riesgos**
 

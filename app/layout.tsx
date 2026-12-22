@@ -1,18 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Naisa — una segunda mirada antes de tocar",
+    default: SITE_TITLE,
     template: "%s · Naisa",
   },
-  description:
-    "Naisa te ayuda a entender qué aparece en tu pantalla y si hay señales de estafa. En palabras simples y con prudencia.",
+  description: SITE_DESCRIPTION,
   applicationName: "Naisa",
-  // MVP cerrado: no queremos que las páginas se indexen.
-  robots: { index: false, follow: false },
+  // La indexación se decide por página: la landing y la privacidad se indexan;
+  // /app queda en noindex.
 };
 
 export const viewport: Viewport = {

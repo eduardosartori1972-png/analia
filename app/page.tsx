@@ -1,46 +1,47 @@
-import Link from "next/link";
+import type { Metadata } from "next";
 
-import { AccessGate } from "@/components/access-gate";
-import { CaptureUploader } from "@/components/capture-uploader";
+import { LandingAbout } from "@/components/landing/landing-about";
+import { LandingFaq } from "@/components/landing/landing-faq";
+import { LandingFinalCta } from "@/components/landing/landing-final-cta";
+import { LandingFooter } from "@/components/landing/landing-footer";
+import { LandingHeader } from "@/components/landing/landing-header";
+import { LandingHero } from "@/components/landing/landing-hero";
+import { LandingHow } from "@/components/landing/landing-how";
+import { LandingPrivacy } from "@/components/landing/landing-privacy";
+import styles from "@/components/landing/landing.module.css";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "@/lib/site";
 
-// La CSP usa un nonce por request (ADR-011): la página tiene que renderizarse en
-// cada request para que sus scripts lleven el nonce de esta respuesta.
+// La CSP usa un nonce por request (ADR-011).
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
+export const metadata: Metadata = {
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    siteName: SITE_NAME,
+    url: "/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
+};
+
+export default function LandingPage() {
   return (
     <>
-      <header className="topbar">
-        <span className="wordmark">Naisa</span>
-        <span className="tag">MVP</span>
-      </header>
-
-      <main id="contenido" className="shell">
-        <p className="eyebrow">Asistente para adultos mayores</p>
-
-        <h1>¿Esto es seguro?</h1>
-
-        <p className="lead">
-          Subí una captura de ese mensaje, correo o ventana que te hizo dudar. Te explico qué veo,
-          en palabras simples, y qué conviene hacer.
-        </p>
-
-        <AccessGate>
-          <CaptureUploader />
-        </AccessGate>
-
-        <p className="privacy-line">
-          Naisa no guarda tus capturas: la copia original queda en tu teléfono.{" "}
-          <Link href="/privacidad">Cómo cuidamos tus datos</Link>.
-        </p>
+      <LandingHeader />
+      <main id="contenido" className={styles.page}>
+        <LandingHero />
+        <LandingAbout />
+        <LandingHow />
+        <LandingFaq />
+        <LandingPrivacy />
+        <LandingFinalCta />
       </main>
-
-      <footer className="footer">
-        <p>Naisa · Piloto</p>
-        <nav aria-label="Enlaces legales">
-          <Link href="/privacidad">Privacidad</Link>
-        </nav>
-      </footer>
+      <LandingFooter />
     </>
   );
 }
