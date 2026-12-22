@@ -61,6 +61,18 @@
 >
 > Naisa. Tu segunda opinión.
 
+> **Contexto de mercado (interno, 2026-12-22; no se publica).** El único competidor
+> comercial identificado es una extensión de Chrome con muy poca tracción (3 usuarios) y
+> suscripción mensual ($5.000 individual / $12.000 pack padres). Las ventajas de Naisa son
+> de distribución y producto: ~560.000 suscriptores en YouTube, app web mobile-first, pack
+> de 100 usos a $8.000 (pago único) y un posicionamiento más humano ("tu segunda opinión").
+> Ver `PLAN.md` → "Análisis de competencia".
+>
+> **Implicancia para este texto:** "Quiénes somos" no nombra ni compara con nadie. El
+> diferencial se cuenta con la historia propia, el lenguaje simple y la aclaración de que
+> no somos un antivirus ni una empresa de seguridad. Nada de ataques, precios ni promesas
+> en la página.
+
 ### 2.3 Cómo funciona
 
 **Paso 1: ¿Te llegó un mensaje raro?**

@@ -293,7 +293,8 @@ evals contra el proveedor real, DHL real en rojo, cámara y análisis automátic
 1. **Landing institucional** (Etapa 8) — **prioridad inmediata**.
 2. **Tutoriales** — cómo subir una captura, cómo sacarle una foto a la pantalla de la PC y
    qué significa cada veredicto.
-3. **Sistema de cobro** — medio de pago y qué se vende (suscripción, packs, etc.).
+3. **Sistema de cobro** — pack de 100 usos a $8.000, pago único (definido el
+   2026-12-22); falta definir el medio de pago.
 4. **Recomendaciones de 10 a 15 segundos** en los videos habituales de los canales de
    ANSES.
 
@@ -321,6 +322,48 @@ bienvenida ni el cuestionario: quedan como documentación histórica.
 
 **Cómo se mide ahora:** visitas a la landing, conversión a pago, uso por cliente y costo
 por consulta contra ingreso.
+
+---
+
+## Análisis de competencia (2026-12-22)
+
+**Fuente:** investigación del responsable; datos a la fecha, sin verificación independiente.
+Revisar antes de citarlos en material público.
+
+**Competencia directa:** un solo competidor comercial identificado: **Vera (Cyber Mobile)**,
+de Norberto Germán Aguilar. Es una extensión de Chrome con integración a WhatsApp que
+analiza links, CBU y capturas. Tiene **3 usuarios** en Chrome Web Store y ~113 seguidores
+en Instagram. Precio: suscripción de **$5.000/mes individual** y **$12.000/mes pack
+padres**.
+
+**Comparación**
+
+|                 | Vera (Cyber Mobile)                               | Naisa                                                                             |
+| --------------- | ------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Formato         | extensión de Chrome + WhatsApp                    | app web mobile-first, se usa desde el navegador del celular                       |
+| Qué analiza     | links, CBU y capturas                             | capturas y fotos de mensajes, correos o ventanas                                  |
+| Precio          | $5.000/mes individual; $12.000/mes pack padres    | $8.000 por pack de 100 usos, pago único                                           |
+| Distribución    | 3 usuarios en Chrome Web Store; ~113 en Instagram | ~560.000 suscriptores en YouTube (medición anterior de los dos canales: ~576.000) |
+| Fundador        | Norberto Germán Aguilar                           | Eduardo Sartori y equipo                                                          |
+| Posicionamiento | herramienta de análisis                           | "tu segunda opinión": más humana y cercana                                        |
+
+**Ventajas de Naisa**
+
+1. **Distribución:** ~560.000 suscriptores en YouTube permiten recomendaciones de 10 a 15
+   segundos dentro de videos que la audiencia ya mira.
+2. **Producto para el público:** app web mobile-first con cámara y galería, sin extensión
+   de Chrome.
+3. **Precio simple:** pack de 100 usos a $8.000, pago único, sin suscripción mensual.
+4. **Lenguaje:** "tu segunda opinión"; sin tecnicismos y sin prometer protección.
+
+**Lectura**
+
+- El competidor es chico y la categoría está prácticamente vacía: el desafío no es
+  diferenciarse de él, sino educar y llegar.
+- Su suscripción mensual compite con un pago único por usos: la comparación conviene
+  hacerla por costo según el uso, no con una promesa de "más barato".
+- No se lo nombra en la landing ni en los videos: la comparación directa no aporta y puede
+  sonar a ataque.
 
 ---
 
@@ -433,6 +476,9 @@ por compra, no un código compartido—. Los límites de uso se persisten en **S
 Como paso intermedio, antes de Supabase, se puede usar un límite en **memoria + cookie**
 por dispositivo.
 
+**Producto (definido el 2026-12-22):** pack de **100 usos a $8.000**, pago único. El cupo
+es por licencia; el medio de pago y si el pack vence quedan por definir.
+
 **Alcance**
 
 1. **Emisión:** código aleatorio de 12+ caracteres, guardado como hash; estado (activa,
@@ -441,8 +487,8 @@ por dispositivo.
    emisión → envío por correo.
 3. **Validación en la app:** reemplaza a `ANALYZE_ACCESS_CODE`. La cookie firmada lleva el
    id de la licencia en vez de un sí/no; un código abre una sesión de esa licencia.
-4. **Límites persistentes:** cupo por licencia en Supabase (consultas por día o por mes y
-   gasto estimado). Para uso comercial no alcanza con contadores en memoria.
+4. **Límites persistentes:** cupo de usos por licencia en Supabase (el pack vendido: 100
+   usos) y gasto estimado. Para uso comercial no alcanza con contadores en memoria.
 5. **Paso intermedio:** memoria + cookie por dispositivo. No se comparte entre instancias y
    se pierde al borrar la cookie: sirve para las primeras pruebas, no para vender.
 6. **Seguridad:** comparación en tiempo constante, límite de intentos por IP, sin enumerar
@@ -454,7 +500,9 @@ por dispositivo.
 
 **Antes de construirla**
 
-- Elegir procesador de pago y producto (pago único, mensual, packs).
+- Elegir procesador de pago (el producto ya está definido: pack de 100 usos a $8.000, pago
+  único).
+- Definir si el pack vence o los usos no tienen fecha.
 - Definir qué datos del cliente se guardan y quién los ve.
 - Decidir si hay panel de administración o se emiten códigos con un script.
 - Decidir si se mantiene un acceso gratuito de prueba y por cuánto.
