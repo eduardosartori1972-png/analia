@@ -1,252 +1,304 @@
-# Landing institucional — plan y textos
+# Landing institucional — plan de implementación
 
-> **Estado: plan, sin código.** Es el primer entregable del lanzamiento comercial
-> (Etapa 8). Este documento define qué se va a construir y con qué texto; la
-> implementación se hace después.
+> **Estado: plan cerrado, sin código (2026-12-21).** Es el primer entregable del
+> lanzamiento comercial (Etapa 8). Este documento tiene los textos aprobados, la
+> estructura de páginas y componentes, los estilos, el plan de implementación y las
+> decisiones editoriales que conviene resolver antes de codear.
 
-## 1. Objetivo
+## 1. Decisiones cerradas
 
-Que una persona que llega desde un video, una recomendación o una búsqueda entienda, en
-menos de un minuto:
+- **Rutas:** la landing pasa a ser `/` y la app actual se mueve a `/app`. `/privacidad`
+  queda como está.
+- **Botón de acceso:** "Probar Naisa" → `/app`. Debajo, el texto fijo:
+  "Esta es una versión de prueba privada. Si querés probar Naisa, escribinos a
+  analia.soporte@gmail.com para recibir un código de acceso."
+- **Código de la prueba:** `ELS2027`, configurado en Vercel
+  (`ANALYZE_ACCESS_CODE`). **No se publica en la landing ni viaja en la URL del botón**:
+  el botón va a `/app`, donde la puerta pide el código. Un código en la URL es público y
+  queda en el historial y en los logs.
+- **Secciones:** Quiénes somos · Cómo funciona (camino de tutoriales) · Dudas de seguridad ·
+  Privacidad. Más encabezado, hero, cierre con CTA y pie.
+- **Estilo:** la misma paleta y tipografía de la app (verde profundo, fondos pastel,
+  cuerpo de 20 px, botones de 64 px). Sin animaciones, sin imágenes decorativas
+  pesadas, sin terceros.
+- **Tono:** institucional y de confianza. No es una página de venta agresiva.
 
-1. qué hace Naisa y qué no hace;
-2. quién está detrás y por qué existe;
-3. qué pasa con su captura;
-4. que puede usarla sin instalar nada.
+## 2. Textos aprobados
 
-La landing no vende: presenta. Tiene que leerse como una institución, no como un anuncio.
-El botón de usar la app está, pero no es el único contenido.
+> Se implementan tal cual, salvo los puntos de la revisión editorial (sección 3), que
+> requieren aprobación.
 
-## 2. Público
+### 2.1 Hero (propuesta armada con los textos dados)
 
-- **Principal:** adultos mayores argentinos que vieron una recomendación de 10–15 segundos
-  en un canal que ya siguen.
-- **Secundario:** un familiar más joven que quiere pasarle la herramienta a su mamá o a su
-  papá. Por eso el texto tiene que poder leerse en voz alta.
+- **Título:** Naisa. Tu segunda opinión.
+- **Subtítulo:** Una herramienta simple que te da una segunda opinión cuando te llega un
+  mensaje que te hace dudar. Subí una captura o sacá una foto, y Naisa te dice si ve
+  señales de estafa, en palabras simples, y qué conviene hacer.
+- **Botón:** Probar Naisa → `/app`
+- **Nota debajo del botón:** Esta es una versión de prueba privada. Si querés probar Naisa,
+  escribinos a analia.soporte@gmail.com para recibir un código de acceso.
+- **Línea de confianza:** No hace falta instalar nada. No guardamos tus capturas.
 
-## 3. Reglas de contenido
+### 2.2 Quiénes somos
 
-- Nada de "es seguro", "te protegemos", "100 % confiable", "garantizado" ni "no hay
-  riesgo". Naisa no protege: ayuda a mirar.
-- No se usan capturas reales. Solo las sintéticas de `evals/cases/`, si se muestran.
-- No se sugiere respaldo ni afiliación de ANSES, bancos, Correo, DHL ni ningún organismo.
-- No se da asesoramiento legal, médico ni financiero: se deriva al canal oficial.
-- Nada de "urgente" ni de contadores; la persona puede leer con calma.
-- Contacto visible: `analia.soporte@gmail.com`.
-- Texto en voseo, frases cortas, sin jerga. Si aparece "phishing", se explica en la misma
-  frase o no aparece.
+> Somos un grupo de personas que crea contenido para ayudar a los adultos mayores en varias
+> plataformas. Gracias a la gente que nos apoyó, llegamos a más de medio millón de
+> personas: lo que hoy llamamos la generación Silver.
+>
+> Pero un día nos dimos cuenta de que no alcanzaba con informar. Empezamos a ver cada vez
+> más casos de estafas y hackeos que afectaban a nuestros seguidores. El ciberataque al
+> PAMI, que expuso los datos de millones de jubilados, fue la gota que colmó el vaso.
+> Decidimos que teníamos que hacer algo más.
+>
+> Así nació Naisa. No somos un antivirus. No somos una empresa de seguridad. Somos una
+> herramienta simple que te da una segunda opinión cuando te llega un mensaje que te hace
+> dudar. Subís una captura de pantalla (o sacás una foto), y Naisa te dice si ve señales de
+> estafa o no, en palabras simples, y qué conviene hacer.
+>
+> No somos infalibles. Naisa no reemplaza tu criterio ni el de tu familia. Pero es una capa
+> extra de claridad, hecha por personas que llevan años acompañando a los adultos mayores.
+>
+> Naisa. Tu segunda opinión.
 
-## 4. Estructura (una sola página)
+### 2.3 Cómo funciona
+
+**Paso 1: ¿Te llegó un mensaje raro?**
+Si te llegó un mensaje que no esperabas, no lo borres. Naisa te ayuda a entender si es
+seguro o no.
+
+**Paso 2: Subí una captura o sacá una foto**
+Entrá a Naisa, tocá "Subir una captura" (si ya tenés la imagen guardada) o "Sacar una
+foto" (si el mensaje está en la pantalla de la compu o en otro celular).
+
+**Paso 3: Naisa analiza**
+Naisa mira la imagen y te dice si ve señales de estafa o no. Tarda unos segundos.
+
+**Paso 4: Leé el veredicto**
+Vas a ver un veredicto en color: verde (no veo señales de estafa), amarillo (hay señales
+sospechosas) o rojo (parece una estafa). Cada uno viene con una explicación y una
+recomendación de qué hacer.
+
+**Paso 5: ¿No sabés cómo sacar una captura?**
+Si no sabés cómo sacar una captura, en Naisa hay un tutorial. Y si el mensaje está en la
+compu o en otro celular, sacale una foto con la cámara.
+
+**Paso 6: Consultalo con alguien de confianza**
+Si tenés dudas, mostrale el resultado a alguien de tu familia o a un contacto que sepa de
+computadoras. Naisa es una segunda opinión, no un reemplazo del criterio.
+
+**Paso 7: Compartilo con Naisa**
+Si el veredicto fue rojo o amarillo, no toques el link ni compartas datos. Verificá por el
+canal oficial de la empresa o institución.
+
+### 2.4 Dudas de seguridad
+
+**¿Qué hago si me piden un código por mensaje?**
+Nunca compartas un código que te llegue por mensaje, ni siquiera con alguien que diga ser
+de tu banco o de ANSES. Las empresas legítimas nunca te piden códigos por WhatsApp, SMS o
+correo.
+
+**¿Cómo sé si un link es falso?**
+Desconfiá de los links que te llegan por mensaje y no esperabas. Antes de tocar, fijate si
+el dominio coincide con el de la empresa (por ejemplo, anses.gob.ar o dhl.com). Si no estás
+seguro, escribí la dirección vos mismo en el navegador.
+
+**¿Qué hago si me llegó un mensaje de un banco?**
+No toques el link ni respondas. Abrí la app del banco desde el ícono de tu teléfono (no
+desde el mensaje) y fijate si hay algún aviso. Si no encontrás nada, llamá al número que
+figura en el dorso de tu tarjeta.
+
+**¿Naisa me protege de todas las estafas?**
+No. Naisa te da una segunda opinión, pero no es infalible. Si el veredicto es verde, igual
+verificá por tu cuenta si tenés dudas. Si es rojo, no toques nada y consultá por el canal
+oficial.
+
+**¿Puedo usar Naisa si no sé sacar una captura de pantalla?**
+Sí. En Naisa hay un tutorial que te explica cómo hacerlo. Y si el mensaje está en la compu
+o en otro celular, podés sacarle una foto con la cámara.
+
+**¿Naisa guarda mis capturas?**
+No. La captura viaja a un proveedor que la analiza y la elimina en un plazo máximo de 30
+días. La copia original queda en tu teléfono. No guardamos tus capturas en nuestros
+servidores.
+
+### 2.5 Privacidad
+
+**No te identificás para comprar.**
+Para usar Naisa no necesitás crear una cuenta, ni dar tu nombre, ni tu DNI. Solo necesitás
+un código de acceso (que te llega después del pago). No sabemos quién sos.
+
+**No guardamos tus datos.**
+No hay cuentas, no hay perfiles, no hay historial de quién usó qué. Cada consulta es
+anónima. Naisa no guarda tus capturas en sus servidores.
+
+**Las capturas se eliminan en 30 días.**
+La imagen viaja a un proveedor que la analiza y la conserva hasta 30 días para monitoreo de
+abuso. Después se borra. La copia original queda en tu teléfono.
+
+**Tu criterio es tuyo.**
+Naisa no reemplaza tu juicio ni el de tu familia. Es una capa extra de claridad. Si tenés
+dudas, siempre consultá con alguien de confianza o por el canal oficial.
+
+**¿Tenés más dudas?**
+Escribinos a analia.soporte@gmail.com y te respondemos.
+
+## 3. Revisión editorial antes de codear
+
+Propuestas; ninguna está aplicada todavía. Cada una tiene un motivo concreto.
+
+| #   | Dónde           | Texto actual                                              | Cambio propuesto                                                                                                                  | Por qué                                                                                                                         |
+| --- | --------------- | --------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Paso 1          | "Naisa te ayuda a entender si es seguro o no."            | "Naisa te ayuda a entender si tiene señales de estafa."                                                                           | La app nunca dice "es seguro"; el máximo es "no veo señales". Evita prometer un veredicto binario.                              |
+| 2   | Paso 4          | "Verde…, amarillo… o rojo…"                               | Agregar "o gris (no pude analizarla)".                                                                                            | La app tiene cuatro veredictos; el gris es frecuente con capturas cortadas o ilegibles.                                         |
+| 3   | Paso 7 (título) | "Compartilo con Naisa"                                    | "Si el veredicto fue rojo o amarillo, no toques nada."                                                                            | El título no se corresponde con el texto y suena a compartir el mensaje con la app.                                             |
+| 4   | FAQ 6           | "la elimina en un plazo máximo de 30 días"                | "la conserva hasta 30 días (y puede conservarla más si la ley lo exige)".                                                         | `PRIVACY.md` dice "hasta 30 días" y contempla la excepción legal; "elimina" como garantía no es nuestra.                        |
+| 5   | Privacidad 1    | "…(que te llega después del pago). No sabemos quién sos." | "En esta prueba, el código se entrega por correo. No te pedimos nombre, DNI ni datos de tarjeta para usarla."                     | El pago no existe todavía (Etapa 9); si escriben por el código, sabemos su correo.                                              |
+| 6   | Privacidad 2    | "No guardamos tus datos… Cada consulta es anónima."       | "No guardamos tus capturas ni un historial de consultas; no hay cuentas ni perfiles." + "No asociamos las consultas a tu nombre." | Se guardan correos de la prueba, logs de Vercel y la app registra veredicto y latencia. "No guardamos tus datos" no es literal. |
+| 7   | Privacidad 3    | Título "Las capturas se eliminan en 30 días"              | "Las capturas se conservan hasta 30 días".                                                                                        | Igual que 4: la política habla de retención máxima, no de una eliminación garantizada.                                          |
+| 8   | Privacidad      | Falta la promesa central y el enlace al detalle           | Agregar "no la usa para entrenar modelos" y "La política completa está en /privacidad".                                           | Es la promesa que sostiene el producto y debe coincidir con `PRIVACY.md`; el detalle legal va en la política.                   |
+| 9   | Privacidad      | "No te identificás para comprar"                          | Cuando exista el cobro: "El pago lo procesa [medio]; Naisa no recibe ni guarda datos de tu tarjeta."                              | Hoy no hay compra; cuando exista, el procesador conoce los datos de pago aunque Naisa no los pida.                              |
+
+**Afirmaciones a verificar antes de publicar:** "más de medio millón de personas" y "el
+ciberataque al PAMI, que expuso los datos de millones de jubilados". Si los datos son
+exactos, quedan; si no, se ajustan.
+
+## 4. Rutas y metadatos
+
+| URL           | Qué es                                  | Indexación          |
+| ------------- | --------------------------------------- | ------------------- |
+| `/`           | landing institucional                   | `index, follow`     |
+| `/app`        | app actual (puerta + subida + análisis) | `noindex, nofollow` |
+| `/privacidad` | política vigente                        | `index, follow`     |
+
+- **Ruta `app/app/page.tsx`** para `/app`: es el `app/page.tsx` de hoy movido tal cual.
+- **Metadatos:** quitar `robots: noindex` del layout raíz; declarar robots por página. La
+  landing usa `title: { absolute: "Naisa — tu segunda opinión" }` para no duplicar la
+  plantilla "%s · Naisa"; la app usa `title: "Usar Naisa"` y `noindex`.
+- **Dominio:** `naisa.app` (o el actual) para `metadataBase`, Open Graph y canonical. Se
+  configura por una variable de servidor (`SITE_URL`) para no hardcodearlo; el dominio
+  queda pendiente de confirmación.
+- **CSP:** no cambia. El middleware ya cubre todas las rutas. La landing es un server
+  component con `export const dynamic = "force-dynamic"`, igual que la app, porque el
+  nonce de la CSP se genera por request (ADR-011).
+- **Enlaces internos:** la landing usa `Link` de Next para `/app` y `/privacidad`;
+  volver al inicio desde la app y la política lleva a `/`.
+- **Links viejos:** cualquier enlace a `/` que exista (video v1, mensajes) cae en la
+  landing; desde ahí se llega a la app en un clic.
+
+## 5. Componentes y archivos
 
 ```
-Encabezado:   Naisa · Quiénes somos · Cómo funciona · Dudas · [Abrir Naisa]
-Hero:         título + subtítulo + CTA + línea de confianza
-1. Quiénes somos
-2. Cómo funciona
-3. Dudas de seguridad (preguntas frecuentes + guías breves)
-4. Cierre: CTA grande
-Pie: contacto · privacidad · aclaración de independencia
+app/
+  page.tsx                    landing (server component, metadata index)
+  app/
+    page.tsx                  app actual (se mueve desde app/page.tsx)
+  privacidad/
+    page.tsx                  sin cambios de estructura
+components/landing/
+  landing-header.tsx          marca + navegación por anclas
+  landing-hero.tsx            título, subtítulo, CTA y nota de prueba privada
+  landing-about.tsx           Quiénes somos
+  landing-how.tsx             los 7 pasos + tutorial de captura (details)
+  landing-faq.tsx             preguntas frecuentes (details)
+  landing-privacy.tsx         los 4 bloques + contacto
+  landing-cta.tsx             cierre con el CTA grande
+  landing-footer.tsx          contacto, privacidad, independencia
+  landing.module.css          estilos propios de la landing
+lib/
+  content/
+    landing.ts                textos tipados (pasos, FAQs, bloques de privacidad, sobre)
 ```
 
-### Encabezado
+- Todo es **server component**: no hay estado en el cliente. Los desplegables usan
+  `<details>/<summary>` y funcionan sin JavaScript.
+- La página `/` arma la composición; cada sección recibe su `id` para las anclas
+  (`#quienes-somos`, `#como-funciona`, `#dudas`, `#privacidad`) con `scroll-margin-top`.
+- El contenido vive en `lib/content/landing.ts` (arrays tipados), no repartido en JSX: así
+  se testea sin DOM y se evita la deriva de textos.
+- El tutorial de captura es un `<details>` dentro de "Cómo funciona" (Paso 5). Texto a
+  validar: en Android, botones de encendido y volumen abajo; en iPhone, botón lateral y
+  volumen arriba; después "Subir una captura" → galería. Si el mensaje está en la compu,
+  "Sacar una foto". Deja de ser una promesa vacía en el paso 5.
+- La landing no usa imágenes propias en la primera versión (solo el icono de la app); no
+  hay logos de bancos, ANSES ni empresas.
 
-Naisa a la izquierda; a la derecha los tres enlaces y el botón "Abrir Naisa" (discreto).
-En el celular, el botón es lo único que se ve además del nombre: los enlaces pasan a una
-lista corta debajo del hero o a una línea desplegable.
+## 6. Estilos
 
-### Hero
+Se reutiliza la base de `globals.css` (tokens y clases `.button`, `.hint`, `.wordmark`,
+`.sr-only`). Se agrega `components/landing/landing.module.css` con clases propias, todas
+usando los tokens existentes:
 
-**Título:** Antes de tocar, mirá qué ve Naisa.
+- **Paleta:** `--color-bg #f7f4ee` (crema), `--color-brand #0a4a3c` (verde profundo),
+  `--color-brand-strong #07382d`, `--color-text #1b1a17`, `--color-text-muted #5b564d`,
+  bordes `#ded7c9`. Fondos pastel por sección: verde menta `#eef4f1`, crema `#fdf8ee` y
+  blanco. Un acento pastel para la nota de prueba (`#fff8ec`).
+- **Tipografía:** la del sistema, igual que la app. Cuerpo 20 px; h1 `clamp(2.25rem, 8vw,
+3.1rem)`; h2 1.75 rem; pasos con número grande; texto de apoyo mínimo 16 px.
+- **Botones:** `.button` (verde, mínimo 64 px de alto) para "Probar Naisa"; en la banda de
+  cierre sobre fondo verde, variante clara (fondo blanco, texto verde). Un solo ancla
+  primaria por pantalla (ADR-009): hero y cierre comparten el mismo destino.
+- **Secciones:** una columna, `max-width` ~ 64ch, padding vertical amplio, separación por
+  fondos pastel suaves y líneas de borde. Sin sombras fuertes ni animaciones.
+- **FAQ:** `<details>` con `<summary>` en negrita y un indicador "+" por CSS; abierto con
+  borde verde suave.
+- **Accesibilidad:** contraste ≥ 4.5:1, foco visible (ya existe en `globals.css`), skip
+  link del layout, títulos jerárquicos (un solo h1), objetivos táctiles ≥ 52 px, y probar
+  con lector de pantalla y zoom al 200 %. Sin scroll horizontal a 360 px.
+- **Sin cookies, sin píxeles, sin fuentes externas.** Si más adelante se agrega medición,
+  tiene que ser sin cookies ni datos personales y se documenta en `PRIVACY.md`.
 
-**Subtítulo:** Naisa te ayuda a entender si un mensaje, un correo o una ventana tiene
-señales de estafa. Te explica qué ve, en palabras simples, y qué conviene hacer. No decide
-por vos.
+## 7. Plan de implementación
 
-**Botón primario:** Abrir Naisa → `/app`
+1. **Validar la revisión editorial (sección 3)** y los datos a verificar; confirmar dominio
+   y `SITE_URL`. Sin eso, se implementa el texto actual.
+2. **Contenido:** crear `lib/content/landing.ts` con los textos finales (pasos, FAQs,
+   privacidad, quiénes somos, hero). Test unitario: sin "es seguro", "te protegemos",
+   "100 %", "garantizado"; con el correo y los cuatro veredictos.
+3. **Mover la app a `/app`:** mover `app/page.tsx` → `app/app/page.tsx`; agregar metadata
+   `Usar Naisa` + `robots noindex`; quitar el `robots` global del layout; actualizar los
+   links que apuntan a `/` (privacidad, pie de la app). **La landing y el movimiento van
+   en el mismo commit**: no debe haber un estado intermedio con `/` vacío.
+4. **Componentes y estilos:** header, hero, quiénes somos, cómo funciona + tutorial, FAQ,
+   privacidad, cierre y pie; `landing.module.css`.
+5. **Página `/`:** composición, `metadata` (title, description, OG, canonical, robots
+   index), `dynamic = "force-dynamic"`; enlazar `/app` y `/privacidad`.
+6. **Tests y verificación:** `typecheck`, `lint`, `format`, `build`,
+   `check:client-bundle`; correr el build y verificar por HTTP que `/` responde 200 con
+   las cuatro secciones y `href="/app"`, que `/app` responde 200 y tiene `noindex`, que
+   `/privacidad` sigue viva, que la CSP tiene nonce y que no aparece "AnalIA". Revisar a
+   360 px, con JavaScript desactivado y con lector de pantalla.
+7. **Operación:** cargar `ANALYZE_ACCESS_CODE=ELS2027` en Vercel y redeployar; probar
+   `/app` con ese código; compartir la URL de la landing (no la de `/app`) en los videos.
+8. **Documentación:** ADR-018 (landing en `/`, app en `/app`, metadatos), actualizar PLAN
+   (Etapa 8), HANDOFF, README y este documento.
 
-**Enlace secundario:** Conocer cómo funciona → ancla de la sección 2
+**Orden de commits recomendado:** contenido + tests; movimiento de rutas + landing;
+docs. Un solo deploy al final.
 
-**Línea de confianza:** No hace falta instalar nada. No guardamos tus capturas.
+## 8. Checklist antes de publicar
 
-### 1. Quiénes somos
+- [ ] Revisión editorial aprobada y datos verificados.
+- [ ] Texto de la nota de prueba privada exacto, con el correo enlazado.
+- [ ] `ELS2027` cargado en Vercel y probado en el celular. (El código no aparece en la
+      landing.)
+- [ ] `/` responde y lleva a `/app`; `/app` pide el código.
+- [ ] `/app` con `noindex`; `/` con `index`.
+- [ ] `/privacidad` coincide con lo que dice la landing.
+- [ ] Sin "es seguro", "protege", "100 %", "garantizado".
+- [ ] Tutorial de captura visible en el paso 5.
+- [ ] Aclaración de independencia en el pie (sin ANSES, bancos ni empresas).
+- [ ] Probado en Android real a 360 px, con JavaScript apagado y lector de pantalla.
+- [ ] Links viejos a `/` caen en la landing sin error.
+- [ ] Documentación actualizada y commit con mensaje claro.
 
-**Título:** Quiénes somos
+## 9. Decisiones abiertas
 
-**Texto:**
-
-> Naisa nació de algo que escuchamos todo el tiempo: "me llegó un mensaje, ¿será verdad?".
-> Las estafas por mensaje crecieron y las personas mayores son el blanco más elegido. Pero
-> la duda no se responde con una alarma más.
->
-> [HISTORIA — completar: hace cuánto se trabaja el tema en el canal, qué se cuenta, qué se
-> repite en los comentarios, por qué se decidió crear la herramienta.]
->
-> Naisa la hace [NOMBRE / EQUIPO] y responde [NOMBRE]. Es un proyecto independiente: no
-> pertenece a ningún banco, empresa de envíos ni organismo público.
->
-> Si algo no anda o tenés una duda, escribinos a analia.soporte@gmail.com.
-
-**Nota:** los corchetes son hechos que hay que completar. No inventar antigüedad ni
-número de seguidores.
-
-### 2. Cómo funciona
-
-**Título:** Cómo funciona
-
-**Tres pasos:**
-
-1. **Subí una captura o sacale una foto a la pantalla.** Podés usar una captura guardada
-   en el celular o, si el mensaje está en la compu, sacarle una foto con la cámara.
-2. **Naisa la analiza.** Un modelo de visión lee la imagen y busca señales de estafa.
-3. **Leé qué ve y qué conviene hacer.** Te da un veredicto, las razones y pasos concretos.
-   El primer paso siempre es una acción segura.
-
-**Recuadro de privacidad:**
-
-> **Qué pasa con tu captura**
-> No queda guardada en Naisa. Para analizarla se envía cifrada a OpenAI (Estados Unidos),
-> que no la usa para entrenar modelos y la conserva hasta 30 días por prevención de abuso.
-> La copia original queda en tu teléfono. No guardamos el texto que aparece en la imagen ni
-> un historial de lo que consultaste.
-> [Leer la política de privacidad →] (/privacidad)
-
-**Línea de cierre:** Naisa no pide contraseñas, códigos de seguridad ni datos de tarjeta.
-Nunca.
-
-### 3. Dudas de seguridad
-
-**Título:** Dudas de seguridad
-
-**Entrada:** Preguntas frecuentes y guías cortas para mirar un mensaje dudoso con calma.
-
-**Preguntas frecuentes** (cada una se abre con `<details>`, sin JavaScript):
-
-- **¿Naisa me dice si un mensaje es seguro?**
-  No. Naisa no puede confirmar que algo sea legítimo desde una captura. Te dice si ve
-  señales de estafa y qué conviene verificar. El límite va siempre en la respuesta.
-- **¿Qué hago si ya hice clic o di mis datos?**
-  Llamá al banco por el número que figura en el dorso de tu tarjeta, pedí que bloqueen la
-  cuenta y cambiá la contraseña desde otro dispositivo. No borres el mensaje: sirve para
-  la denuncia.
-- **¿Qué pasa con mi captura?**
-  Se envía cifrada al proveedor de visión para el análisis. No se guarda en Naisa, no se
-  usa para entrenar y la copia original queda en tu teléfono. Está explicado en
-  [Privacidad](/privacidad).
-- **¿Se puede usar desde la computadora?**
-  Sí. Y si el mensaje está en la pantalla de la compu, sacale una foto con el celular.
-- **¿Hay que instalar algo?**
-  No. Se usa desde el navegador del celular o de la compu.
-- **¿Naisa reemplaza a mi banco?**
-  No. Naisa no opera, no bloquea cuentas ni habla con tu banco. Si es de tu banco, abrí su
-  app desde el ícono de tu teléfono, no desde el mensaje.
-- **¿Puedo confiar en lo que dice?**
-  Naisa puede equivocarse. Por eso siempre te propone verificar por un canal oficial.
-- **¿Quién está detrás de Naisa?**
-  [Quiénes somos](#quienes-somos), con nombre y contacto.
-- **¿Cómo se usa por primera vez?**
-  [COMPLETAR según licencia: hoy se entra con un código que se entrega a cada persona.]
-
-**Guías breves** (cuatro tarjetas, una o dos frases cada una; el texto completo se puede
-ampliar después en `/seguridad/...`):
-
-1. **El link que parece del banco pero no lo es.** Cómo mirar el dominio, sin tocar el
-   link.
-2. **Nunca te van a pedir un código de seguridad.** Ni el banco, ni un familiar, ni
-   "soporte técnico".
-3. **"Hola mamá, cambié de número".** Por qué un número nuevo y un pedido de código es una
-   estafa conocida.
-4. **El paquete retenido que pide una tasa.** Por qué un envío no se paga por un botón.
-
-### 4. Cierre
-
-**Título:** Mirá el mensaje con calma.
-
-**Texto:** Si te llegó algo que te hace dudar, subilo y leé qué ve Naisa. No hace falta
-entender de tecnología.
-
-**Botón primario:** Abrir Naisa → `/app`
-
-**Enlace secundario:** ¿Tenés dudas antes de empezar? Escribinos →
-mailto:analia.soporte@gmail.com
-
-**Recuadro de licencia (según momento del lanzamiento):**
-
-- Mientras no esté el cobro: "Para usar Naisa necesitás un código de acceso. Escribinos y
-  te contamos cómo conseguirlo."
-- Con el cobro (Etapa 9): "Naisa se usa con una licencia. Consegui la tuya." + botón a la
-  compra.
-
-### Pie
-
-- Naisa · [año].
-- Contacto: analia.soporte@gmail.com.
-- [Privacidad](/privacidad).
-- "Naisa es una herramienta independiente. No pertenece a ningún banco, empresa de envíos
-  ni organismo público."
-
-## 5. Cómo se conecta con la app
-
-**Rutas propuestas**
-
-| URL              | Qué es                           | Indexación                 |
-| ---------------- | -------------------------------- | -------------------------- |
-| `/`              | landing institucional            | indexar cuando se publique |
-| `/app`           | la app actual (cámara, análisis) | `noindex`                  |
-| `/privacidad`    | política vigente                 | indexar                    |
-| `/seguridad/...` | guías breves (más adelante)      | indexar                    |
-
-- La app se mueve de `/` a `/app`. El contenido es el mismo; solo cambia la ruta.
-- Los links viejos a `/` (video v1, mensajes) llevan a la landing; desde ahí se llega a la
-  app en un clic. Es aceptable y se anota.
-- El botón de compartir de los videos apunta a `/`. La app no debe ser la URL pública.
-- La landing reutiliza los tokens de la app (`globals.css`): mismo verde, misma tipografía,
-  mismos tamaños. No es un sitio aparte.
-- El middleware de CSP con nonce ya cubre todas las rutas; la landing no necesita cambios
-  de seguridad.
-- El gate de la app (hoy `ANALYZE_ACCESS_CODE`) sigue igual. Cuando exista la licencia por
-  código (Etapa 9), el mismo lugar valida el código y la landing enlaza a la compra.
-- El enlace de privacidad es el mismo `/privacidad`; no se duplica texto.
-
-**Qué NO hace la landing**
-
-- No incrusta la app en un iframe ni la copia.
-- No agrega preguntas antes de abrir la app.
-- No usa cookies de marketing ni píxeles de redes.
-
-## 6. Requisitos técnicos
-
-- Mobile-first a 360 px; texto de 20 px o más; botones de 52 px o más.
-- Una sola columna; sin carruseles, sin animaciones, sin video embebido.
-- Acordeones con `<details>/<summary>`: funcionan sin JavaScript.
-- Sin analítica ni píxeles en la primera versión. Si se agrega medición, que no use cookies
-  ni datos personales y se documenta en `PRIVACY.md`.
-- Metadatos: `title` "Naisa — mirá el mensaje con calma", `description`, Open Graph.
-- `robots: index` solo en `/`; la app queda `noindex` (hoy el layout lo marca para todo).
-- Imágenes: solo las capturas sintéticas o ilustraciones propias; nada de logos de bancos
-  ni de empresas.
-- Revisión con lector de pantalla y con una persona del público objetivo antes de publicar.
-
-## 7. Antes de codear: decisiones abiertas
-
-1. **Dominio** (por ejemplo `naisa.com.ar`) y si la app queda en `/app` o en un subdominio.
-2. **Historia y responsable:** hechos reales del canal y nombre de quien responde.
-3. **Mencionar el canal** por su nombre o no.
-4. **Estado del código/licencia:** ¿la landing se publica antes del cobro con "escribinos
-   para conseguir un código", o espera a la Etapa 9?
-5. **Indexación:** indexar la landing al publicar, o mantener `noindex` hasta el lanzamiento
-   formal.
-6. **Medición:** sin analítica (como la app) o con un contador sin cookies.
-7. **Guías de seguridad:** dentro de la landing o como páginas `/seguridad/...` después.
-
-## 8. Criterios de aceptación
-
-- [ ] Se lee entera en un celular de 360 px, sin scroll horizontal.
-- [ ] El hero dice qué hace y qué no hace Naisa en dos frases.
-- [ ] El CTA "Abrir Naisa" lleva a `/app` en un toque.
-- [ ] La sección de privacidad coincide con `PRIVACY.md`.
-- [ ] Ninguna frase promete protección ni dice "es seguro"/"100 %".
-- [ ] El pie aclara que es independiente (sin ANSES, bancos ni empresas).
-- [ ] Funciona con JavaScript desactivado y con lector de pantalla.
-- [ ] Las FAQs derivan a canales oficiales y no dan asesoramiento.
-- [ ] `robots` correcto: `/` indexable, `/app` no.
-- [ ] Sin capturas reales ni datos de terceros.
+1. **Dominio definitivo** (`naisa.app` u otro) para `SITE_URL`, OG y canonical.
+2. **¿Se indexa también `/privacidad`?** Propuesta: sí, igual que la landing.
+3. **¿Tutorial dentro de la landing o página `/tutoriales`?** Propuesta: dentro de "Cómo
+   funciona" en esta primera versión; si se quiere compartir aparte, se crea la página
+   después con el mismo contenido.
+4. **¿Se publica la landing antes del cobro** con "escribinos para recibir un código", o
+   se espera a la Etapa 9. La propuesta es publicar ahora con la nota de prueba privada.
+5. **Historia y datos:** confirmar "medio millón", el ataque al PAMI y si se nombra el
+   canal.

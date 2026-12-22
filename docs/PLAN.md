@@ -369,9 +369,22 @@ sección queda como antecedente.
 
 ## Etapa 8 — Landing institucional (pre-comercialización)
 
-**Estado: prioridad inmediata (2026-12-18).** Es el primer entregable del lanzamiento
-comercial. La estructura, los textos y la conexión con la app están en
-[`LANDING.md`](LANDING.md). Ya no depende de un informe de piloto: el piloto se descartó.
+**Estado: en diseño, arranca el 2026-12-21.** Es el primer entregable del lanzamiento
+comercial. La estructura, los textos aprobados, los componentes, los estilos y el plan de
+implementación están en [`LANDING.md`](LANDING.md). Ya no depende de un informe de piloto:
+el piloto se descartó.
+
+**Decisiones de diseño (2026-12-21):**
+
+- La landing pasa a ser `/` y la app actual se mueve a `/app`.
+- El botón "Probar Naisa" lleva a `/app`, con la nota: "Esta es una versión de prueba
+  privada. Si querés probar Naisa, escribinos a analia.soporte@gmail.com para recibir un
+  código de acceso."
+- El código de la prueba privada es `ELS2027`, configurado en Vercel; no se publica en la
+  landing ni viaja en la URL.
+- Secciones: Quiénes somos · Cómo funciona (camino de tutoriales) · Dudas de seguridad ·
+  Privacidad.
+- Estilo coherente con la app: paleta pastel, botones grandes, texto legible.
 
 > La numeración salta de la 6 a la 8: la Etapa 7 (cierre del piloto) queda sin alcance
 > porque el piloto se descartó.
